@@ -12,66 +12,49 @@
 \noindent\resizebox{\textwidth}{!}{Immersed-boundary methods represent solid geometries
 without requiring a body-fitted computational mesh.}
 
-\vspace{0.28cm}
+\vspace{0.12cm}
 
 \begin{columns}[T,onlytextwidth]
-
-% CUT-CELL
-\begin{column}{0.31\textwidth}
-\centering
-{\color{champsBlue}\bfseries Cut-Cell Method}
-
-\vspace{0.15cm}
-
-\parbox[c][3.0cm][c]{\linewidth}{\centering
-\includegraphics[width=0.96\linewidth,height=2.95cm,keepaspectratio]{FIGURES/IBM/CUT_CELL.eps}
-}
-
-\vspace{0.15cm}
-
-\parbox{\linewidth}{\small\raggedright
-Modifies intersected control volumes
-to conform to the immersed boundary.
-}
-\end{column}
+\hspace*{\fill}
 
 % PENALIZATION
-\begin{column}{0.31\textwidth}
+\begin{column}{0.40\textwidth}
 \centering
 {\color{champsBlue}\bfseries Penalization Method}
 
 \vspace{0.15cm}
 
-\parbox[c][3.0cm][c]{\linewidth}{\centering
-\includegraphics[width=\linewidth,height=2.95cm,keepaspectratio]{FIGURES/IBM/SIMPLIFIED_MASK.eps}
+\parbox[c][3.3cm][c]{\linewidth}{\centering
+\includegraphics[width=\linewidth,height=3.2cm,keepaspectratio]{FIGURES/IBM/mask_squared.eps}
 }
 
 \vspace{0.15cm}
 
-\parbox{\linewidth}{\small\raggedright
+\parbox{\linewidth}{\small\centering
 Introduces source terms to enforce
 boundary behavior within the solid region.
 }
 \end{column}
 
 % GHOST-CELL
-\begin{column}{0.31\textwidth}
+\begin{column}{0.40\textwidth}
 \centering
 {\color{champsBlue}\bfseries Ghost-Cell Method}
 
 \vspace{0.15cm}
 
-\parbox[c][3.0cm][c]{\linewidth}{\centering
-\includegraphics[width=0.96\linewidth,height=2.95cm,keepaspectratio]{FIGURES/IBM/SIMPLIFIED_GC.eps}
+\parbox[c][3.3cm][c]{\linewidth}{\centering
+\includegraphics[width=\linewidth,height=3.2cm,keepaspectratio]{FIGURES/IBM/SIMPLIFIED_GC.eps}
 }
 
 \vspace{0.15cm}
 
-\parbox{\linewidth}{\small\raggedright
+\parbox{\linewidth}{\small\centering
 Reconstructs ghost-cell states
 to impose immersed-wall boundary conditions.
 }
 \end{column}
+\hspace*{\fill}
 
 \end{columns}
 
@@ -80,9 +63,11 @@ to impose immersed-wall boundary conditions.
 \begin{center}
 \begin{tikzpicture}
 \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
-      text width=0.92\textwidth, inner sep=3pt, align=center, font=\small] {%
-\textbf{Existing CHAMPS capability:}
-Ghost-cell immersed-boundary RANS solver.};
+      text width=0.98\textwidth, inner sep=3pt, align=center, font=\small] {%
+\textbf{\color{champsBlue}Existing CHAMPS capability:}
+Ghost-cell immersed-boundary RANS solver.\\[3pt]
+\textbf{\color{champsBlue}How can droplet impingement (Eulerian and Lagrangian) and ice-geometry evolution\\
+be handled within an immersed-boundary framework?}};
 \end{tikzpicture}
 \end{center}
 
@@ -156,7 +141,7 @@ Ghost-cell immersed-boundary RANS solver.};
 \begin{tikzpicture}
 \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
       text width=\textwidth-0.2cm, inner sep=3pt, align=center, font=\small] {%
-\textbf{Penalization acts only in the incoming-droplet region inside the immersed body.}};
+\textbf{\color{champsBlue}Penalization acts only in the incoming-droplet region inside the immersed body.}};
 \end{tikzpicture}
 \end{center}
 \SlideRef{angot1999penalization,lavoieDroplets}
@@ -170,10 +155,10 @@ Ghost-cell immersed-boundary RANS solver.};
 {\color{champsBlue}\bfseries Preserve Face-to-Face Tracking}\par
 \vspace{0.10cm}
 \begin{itemize}\setlength{\itemsep}{4pt}
-  \item Advance trajectories through the \textbf{background volume mesh}.
+  \item Advance trajectories through the \textbf{\color{champsBlue}background volume mesh}.
   \item Pre-tag cells cut by the immersed surface.
   \item On entry, test the trajectory ray against associated surface facets.
-  \item \textbf{Axis-Aligned Bounding Box (AABB) tree geometry queries} accelerate closest-point and intersection operations.
+  \item \textbf{\color{champsBlue}Axis-Aligned Bounding Box (AABB) tree geometry queries} accelerate closest-point and intersection operations.
 \end{itemize}
 \vspace{0.15cm}
 {\small\color{champsBlue}\bfseries Everything else is kept from the body-fitted solver; only the impact-position detection changes.\par}
@@ -192,8 +177,8 @@ Ghost-cell immersed-boundary RANS solver.};
 % 4. IBM LEVEL-SET COUPLING
 \begin{frame}[t]{IBM--Level-Set Icing Framework}
 \vspace{0.04cm}
-\small The \textbf{aerodynamic and droplet} fields use a nonconformal IBM background mesh;
-\textbf{geometry evolution} retains an adapted, body-fitted auxiliary mesh.
+\small The \textbf{\color{champsBlue}aerodynamic and droplet} fields use a nonconformal IBM background mesh;
+\textbf{\color{champsBlue}geometry evolution} retains an adapted, body-fitted auxiliary mesh.
 \vspace{0.22cm}
 \begin{center}
 \begin{tikzpicture}[>=stealth,
@@ -233,7 +218,7 @@ retain unaffected geometry rather than moving the full interface.
 \begin{tikzpicture}
 \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
       text width=0.92\textwidth, inner sep=3pt, align=center, font=\small] {%
-\textbf{Avoid repeated body-fitted RANS remeshing, not all auxiliary meshing.}};
+\textbf{\color{champsBlue}Avoid repeated body-fitted RANS remeshing, not all auxiliary meshing.}};
 \end{tikzpicture}
 \end{center}
 \SlideRef{lavoieLevelSet,lavoie2021immersed,pabloThesis}
@@ -243,9 +228,13 @@ retain unaffected geometry rather than moving the full interface.
 \begin{frame}[t]{IBM Impingement Results: NACA 23012 (SLD)}
 \vspace{-0.3cm}
 \begin{center}
-{\scriptsize\color{champsBlue}\bfseries NACA 23012 \quad
-$\bm{M_\infty=0.232}$ \quad \textbf{AoA} $\bm{=2.5^\circ}$ \quad
-LWC $=0.50$ g/m$^3$ \quad MVD $=111\,\mu$m}
+\resizebox{0.98\textwidth}{!}{{\footnotesize\color{champsBlue}\bfseries NACA 23012 \quad
+$\bm{M_\infty=0.232}$
+\quad $\bm{Re=4.57\times10^6}$
+\quad \textbf{AoA} $\bm{=2.5^\circ}$
+\quad $\bm{c_\mathrm{ref}=0.9144}$ m
+\quad LWC $=0.5$ g/m$^3$
+\quad MVD$^*$ $=111\,\mu$m}}
 \end{center}
 \vspace{0.06cm}
 \begin{columns}[T,onlytextwidth]
@@ -266,20 +255,29 @@ LWC $=0.50$ g/m$^3$ \quad MVD $=111\,\mu$m}
 \begin{tikzpicture}
 \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
       text width=0.92\textwidth, inner sep=3pt, align=center, font=\small] {%
-\textbf{BF and IBM agree closely} for both droplet formulations;
+\textbf{\color{champsBlue}BF and IBM agree closely} for both droplet formulations;
 SLD splashing corrections improve experimental agreement.};
 \end{tikzpicture}
 \end{center}
-\SlideRef{papadakis2007large}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,font=\tiny,text=gray,inner sep=0pt]
+      at ([xshift=0.1cm,yshift=0.27cm]current page.south west) {\cite{papadakism2004water}\qquad $^*$10-diameter droplet distribution.};
+\end{tikzpicture}
 \end{frame}
 
 % 6. NACA0012 RIME
 \begin{frame}[t]{IBM Ice Accretion Results: Rime (Case 01)}
 \vspace{0.06cm}
 \begin{center}
-{\scriptsize\color{champsBlue}\bfseries NACA 0012 \quad
-$\bm{M_\infty=0.325}$ \quad \textbf{AoA} $\bm{=4^\circ}$ \quad
-LWC $=0.60$ g/m$^3$ \quad MVD $=20\,\mu$m \quad Exposure time $=420$ s}
+\resizebox{0.98\textwidth}{!}{{\footnotesize\color{champsBlue}\bfseries NACA 0012 \quad
+$\bm{M_\infty=0.325}$
+\quad $\bm{Re=4.83\times10^6}$
+\quad \textbf{AoA} $\bm{=4^\circ}$
+\quad $\bm{c_\mathrm{ref}=0.5334}$ m
+\quad $T_\infty=250.7$ K
+\quad LWC $=0.60$ g/m$^3$
+\quad MVD$^*$ $=20\,\mu$m
+\quad Exposure time $=420$ s}}
 \end{center}
 \vspace{-0.15cm}
 \begin{columns}[c,onlytextwidth]
@@ -292,7 +290,7 @@ LWC $=0.60$ g/m$^3$ \quad MVD $=20\,\mu$m \quad Exposure time $=420$ s}
 {\color{champsBlue}\bfseries Main Observations}\par
 \vspace{0.08cm}
 \begin{itemize}\setlength{\itemsep}{5pt}
-  \item Close \textbf{BF--IBM agreement}.
+  \item Close \textbf{\color{champsBlue}BF--IBM agreement}.
   \item Good agreement with experiments.
   \item Five-layer prediction improves over single-step.
 \end{itemize}
@@ -303,18 +301,28 @@ LWC $=0.60$ g/m$^3$ \quad MVD $=20\,\mu$m \quad Exposure time $=420$ s}
 \begin{tikzpicture}
 \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
       text width=0.92\textwidth, inner sep=3pt, align=center, font=\small] {%
-\textbf{Impingement-driven ice accretion (rime cases) is very well predicted with the IBM.}};
+\textbf{\color{champsBlue}Impingement-driven ice accretion (rime cases) is very well predicted with the IBM.}};
 \end{tikzpicture}
 \end{center}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,font=\tiny,text=gray,inner sep=0pt]
+      at ([xshift=0.1cm,yshift=0.27cm]current page.south west) {\cite{trontin2017description}\qquad $^*$Single droplet diameter (MVD).};
+\end{tikzpicture}
 \end{frame}
 
 % 7. NACA0012 GLAZE / HTC
 \begin{frame}[t]{IBM Ice Accretion Results: Glaze (Case 04)}
 \vspace{-0.3cm}
 \begin{center}
-{\scriptsize\color{champsBlue}\bfseries NACA 0012 \quad
-$\bm{M_\infty=0.317}$ \quad \textbf{AoA} $\bm{=4^\circ}$ \quad
-LWC $=0.55$ g/m$^3$ \quad MVD $=15\,\mu$m \quad Exposure time $=384$ s}
+\resizebox{0.98\textwidth}{!}{{\footnotesize\color{champsBlue}\bfseries NACA 0012 \quad
+$\bm{M_\infty=0.317}$
+\quad $\bm{Re=4.44\times10^6}$
+\quad \textbf{AoA} $\bm{=4^\circ}$
+\quad $\bm{c_\mathrm{ref}=0.5334}$ m
+\quad $T_\infty=262.3$ K
+\quad LWC $=0.55$ g/m$^3$
+\quad MVD$^*$ $=15\,\mu$m
+\quad Exposure time $=384$ s}}
 \end{center}
 \vspace{-0.1cm}
 \begin{columns}[T,onlytextwidth]
@@ -333,8 +341,12 @@ LWC $=0.55$ g/m$^3$ \quad MVD $=15\,\mu$m \quad Exposure time $=384$ s}
 \begin{tikzpicture}
 \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
       minimum width=0.98\textwidth, inner sep=3pt, font=\footnotesize] {%
-Both reproduce glaze horns, but \textbf{near-wall HTC differences} accumulate across layers, especially around the lower horn.};
+Both reproduce glaze horns, but \textbf{\color{champsBlue}near-wall HTC differences} accumulate across layers, especially around the lower horn.};
 \end{tikzpicture}
 \end{center}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,font=\tiny,text=gray,inner sep=0pt]
+      at ([xshift=0.1cm,yshift=0.27cm]current page.south west) {\cite{trontin2017description}\qquad $^*$Single droplet diameter (MVD).};
+\end{tikzpicture}
 \end{frame}
 

@@ -48,7 +48,7 @@
   \begin{tikzpicture}
   \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
         text width=0.90\textwidth, inner sep=3pt, align=center, font=\small] {%
-    \textbf{What is needed:} Robust geometry evolution\\
+    \textbf{\color{champsBlue}What is needed:} Robust geometry evolution\\
     without preserving explicit surface-node connectivity.};
   \end{tikzpicture}
 \end{center}
@@ -93,10 +93,87 @@
 \vspace{0.05cm}
 \begin{center}
   \tikz\node[fill=champsBlue!7, rounded corners=4pt, inner xsep=14pt, inner ysep=5pt, align=center]
-    {{\color{champsBlue}\bfseries Evolve a field rather than moving surface nodes}\\[4pt]
+    {\textbf{\color{champsBlue}Evolve a scalar field through a Hamilton--Jacobi equation}\\
+     \textbf{\color{champsBlue}rather than explicitly displacing surface nodes (Osher et al.~\cite{OSHER198812})}\\[4pt]
      $\displaystyle\frac{\partial\phi}{\partial t}+\mathbf V\cdot\nabla\phi=0$};
 \end{center}
 \SlideRef{OSHER198812,OSHER2004,PENA2016278,lavoieLevelSet,alessandroLevelSet}
+\end{frame}
+
+\begin{frame}[t]{State of the Art: Ice-Accretion Methods}
+
+\vspace{-0.05cm}
+
+\LDIhead{Lagrangian-Based Approaches}
+
+\vspace{0.05cm}
+
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.36\textwidth}p{0.60\textwidth}@{}}
+  \textbf{Ozcer et al.}~\cite{Ozcer_2019} &
+  Surface-node displacement.\newline
+  Wrapping for optimal surface mesh quality (FENSAP-ICE). \\
+\end{tabular}
+}
+
+\vspace{0.08cm}
+{\color{champsBlue!40}\hrule}
+\vspace{0.12cm}
+
+\LDIhead{Level-Set-Based Approaches}
+
+\vspace{0.05cm}
+
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.36\textwidth}p{0.60\textwidth}@{}}
+  \textbf{Peña et al.}~\cite{PENA2016278} &
+  2D/3D single-step level-set formulation. \\
+
+  \textbf{Bourgault-Côté et al.}~\cite{bourgault-coteMultilayerAirfoilIce2019} &
+  2D multilayer mass-adapted level-set approach. \\
+
+  \textbf{Lavoie et al.}~\cite{lavoieLevelSet}\,/\,\textbf{Al-Kebsi et al.}~\cite{alkebsiPhd} &
+  2D level-set method coupled with IBM Euler\,/\,RANS solvers. \\
+\end{tabular}
+}
+
+\vspace{0.08cm}
+{\color{champsBlue!40}\hrule}
+\vspace{0.12cm}
+
+\LDIhead{Hybrid Approaches}
+
+\vspace{0.05cm}
+
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.36\textwidth}p{0.60\textwidth}@{}}
+  \textbf{Donizetti et al.}~\cite{alessandroLevelSet} &
+  Discrete level-set method converting a Lagrangian solution into an Eulerian field. \\
+\end{tabular}
+}
+
+\vfill
+
+\begin{center}
+\begin{tikzpicture}
+  \node[
+    fill=champsBlue!7,
+    rounded corners=4pt,
+    inner sep=4pt,
+    text width=0.92\textwidth
+  ]{
+    {\color{champsBlue}\bfseries Present Work}\\[0.08cm]
+    \small
+    Investigate the ability of a \textbf{\color{champsBlue}continuous (PDE)} level-set
+    formulation to capture \textbf{\color{champsBlue}complex 3D ice features} in \textbf{\color{champsBlue}multilayer} simulations.
+  };
+\end{tikzpicture}
+\end{center}
+
+\SlideRef{Ozcer_2019,PENA2016278,bourgault-coteMultilayerAirfoilIce2019,lavoieLevelSet,alkebsiPhd,alessandroLevelSet}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -145,14 +222,14 @@
  \begin{column}{0.46\textwidth}
    {\color{champsBlue}\bfseries Temporal Integration}\par
    \vspace{0.07cm}
-   {\small\noindent Semi-implicit \textbf{ROS22} (Rosenbrock--Wanner),
+   {\small\noindent Semi-implicit \textbf{\color{champsBlue}ROS22} (Rosenbrock--Wanner),
    already used for unsteady flow simulations in CHAMPS.\par}
  \end{column}
  \hfill
  \begin{column}{0.50\textwidth}
    {\color{champsBlue}\bfseries Spatial Reconstruction}\par
    \vspace{0.07cm}
-   {\small\noindent \textbf{Second-order upwind}; weighted least-squares
+   {\small\noindent \textbf{\color{champsBlue}Second-order upwind}; weighted least-squares
    gradients; Venkatakrishnan limiter.\par}
  \end{column}
 \end{columns}
@@ -165,12 +242,25 @@
 \begin{frame}[t]{Initialization and Extension of Surface Quantities}
 \vspace{0.09cm}
 \begin{columns}[T,onlytextwidth]
-  \begin{column}{0.32\textwidth}
+  \begin{column}{0.235\textwidth}
     \centering
-    {\color{champsBlue}\bfseries Initialization}
-    \vspace{0.10cm}
+    \parbox[c][0.8cm][c]{\linewidth}{\centering\color{champsBlue}\bfseries Adapted Mesh}
+    \vspace{0.05cm}
 
-    \parbox[c][3.8cm][c]{\linewidth}{\centering \includegraphics[width=\linewidth,height=3.7cm,keepaspectratio,trim=6 6 6 6,clip]{FIGURES/LEVELSET/EIKONAL.png}}
+    \parbox[c][3.4cm][c]{\linewidth}{\centering {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fbox{\includegraphics[width=0.97\linewidth,height=3.3cm,keepaspectratio]{FIGURES/LEVELSET/MESH_ADAPTATION_CROP.png}}}}
+    \par\vspace{0.08cm}
+    {\scriptsize\parbox[c][0.9cm][c]{\linewidth}{\centering Background mesh}\par}
+    \vspace{0.05cm}
+    \centering\scriptsize
+    Mesh refined in the ice region.
+  \end{column}
+  \hfill
+  \begin{column}{0.235\textwidth}
+    \centering
+    \parbox[c][0.8cm][c]{\linewidth}{\centering\color{champsBlue}\bfseries Initialization}
+    \vspace{0.05cm}
+
+    \parbox[c][3.4cm][c]{\linewidth}{\centering \includegraphics[width=\linewidth,height=3.3cm,keepaspectratio,trim=6 6 6 6,clip]{FIGURES/LEVELSET/EIKONAL.png}}
     \par\vspace{0.08cm}
     {\scriptsize\parbox[c][0.9cm][c]{\linewidth}{\centering$\displaystyle
       \frac{\partial\phi}{\partial\tau}+
@@ -181,12 +271,12 @@
     Eikonal pseudo-time transport with $\phi=0$ on the wall.
   \end{column}
   \hfill
-  \begin{column}{0.32\textwidth}
+  \begin{column}{0.235\textwidth}
     \centering
-    {\color{champsBlue}\bfseries Ice-Thickness Extension}
-    \vspace{0.10cm}
+    \parbox[c][0.8cm][c]{\linewidth}{\centering\color{champsBlue}\bfseries Ice-Thickness Extension}
+    \vspace{0.05cm}
 
-    \parbox[c][3.8cm][c]{\linewidth}{\centering \includegraphics[width=\linewidth,height=3.7cm,keepaspectratio,trim=6 6 6 6,clip]{FIGURES/LEVELSET/PROPAGATION.png}}
+    \parbox[c][3.4cm][c]{\linewidth}{\centering \includegraphics[width=\linewidth,height=3.3cm,keepaspectratio,trim=6 6 6 6,clip]{FIGURES/LEVELSET/PROPAGATION.png}}
     \par\vspace{0.08cm}
     {\scriptsize\parbox[c][0.9cm][c]{\linewidth}{\centering$\displaystyle
       \frac{\partial\varphi}{\partial\tau}+
@@ -197,12 +287,12 @@
     Propagate surface ice thickness along signed-distance normals.
   \end{column}
   \hfill
-  \begin{column}{0.32\textwidth}
+  \begin{column}{0.235\textwidth}
     \centering
-    {\color{champsBlue}\bfseries Geometric Alternative}
-    \vspace{0.10cm}
+    \parbox[c][0.8cm][c]{\linewidth}{\centering\color{champsBlue}\bfseries Geometric Alternative}
+    \vspace{0.05cm}
 
-    \parbox[c][3.8cm][c]{\linewidth}{\centering \FigOrPlaceholder{FIGURES/LEVELSET/AABB_TREE}{width=\linewidth,height=3.7cm,keepaspectratio}{2.0cm}}
+    \parbox[c][3.4cm][c]{\linewidth}{\centering \FigOrPlaceholder{FIGURES/LEVELSET/AABB_TREE}{width=\linewidth,height=3.3cm,keepaspectratio}{2.0cm}}
     \par\vspace{0.08cm}
     {\scriptsize\parbox[c][0.9cm][c]{\linewidth}{\centering$\displaystyle
       \phi(\mathbf x)=\pm\min_{T\in\Gamma}
@@ -290,7 +380,7 @@ the expected volume obtained from the accreted ice mass.
 \begin{tikzpicture}
 \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
       text width=0.92\textwidth, inner sep=3pt, align=center, font=\small] {%
-\textbf{Global conservation check:}
+\textbf{\color{champsBlue}Global conservation check:}
 Monitor the discrepancy between the level-set ice\\ volume and the expected accreted volume
 prescribed by the thermodynamic results.};
 \end{tikzpicture}
@@ -305,11 +395,12 @@ prescribed by the thermodynamic results.};
 \vspace{0.09cm}
 \begin{columns}[T,onlytextwidth]
  \begin{column}{0.31\textwidth}
+ \onslide<1->{%
   \centering
   {\color{champsBlue}\bfseries Icing Solution}
   \vspace{0.10cm}
 
-  \includegraphics[width=\linewidth,height=2.40cm,keepaspectratio]{FIGURES/LEVELSET/THERMO_SOLUTION_CROP.png}
+  \alt<1->{\includegraphics[width=\linewidth,height=2.40cm,keepaspectratio]{FIGURES/LEVELSET/THERMO_SOLUTION_CROP.png}}{\tikz\node[opacity=0.15,inner sep=0pt]{\includegraphics[width=\linewidth,height=2.40cm,keepaspectratio]{FIGURES/LEVELSET/THERMO_SOLUTION_CROP.png}};}
   \vspace{0.09cm}
 
   \raggedright\scriptsize
@@ -317,29 +408,33 @@ prescribed by the thermodynamic results.};
   \vspace{0.07cm}
 
   Obtain local ice mass accretion and thickness on the wing surface.
+ }
  \end{column}
  \hfill
  \begin{column}{0.31\textwidth}
+ \onslide<2->{%
   \centering
   {\color{champsBlue}\bfseries Level-Set Evolution}
   \vspace{0.10cm}
 
-  \includegraphics[width=\linewidth,height=2.40cm,keepaspectratio]{FIGURES/LEVELSET/LEVEL_SET_MESH_CROP.png}
+  \alt<2->{\includegraphics[width=\linewidth,height=2.40cm,keepaspectratio]{FIGURES/LEVELSET/LEVEL_SET_MESH_CROP.png}}{\tikz\node[opacity=0.15,inner sep=0pt]{\includegraphics[width=\linewidth,height=2.40cm,keepaspectratio]{FIGURES/LEVELSET/LEVEL_SET_MESH_CROP.png}};}
   \vspace{0.09cm}
 
   \raggedright\scriptsize
   \textbf{Adapted auxiliary volume mesh}
   \vspace{0.07cm}
 
-  $\sim$5--15 million cells, depending on ice-accretion refinement;\\ level-set transport $\sim$5 min per layer.
+  $\sim$5--15 million cells, depending on ice-accretion refinement;\\ level-set advection $\sim$5 min per layer\\ ($\sim$25 steps, CFL $\approx$ 5)\\ on Intel Xeon w7-2595X (26 cores).
+ }
  \end{column}
  \hfill
  \begin{column}{0.31\textwidth}
+ \onslide<3->{%
   \centering
   {\color{champsBlue}\bfseries Surface Reconstruction}
   \vspace{0.10cm}
 
-  \includegraphics[width=\linewidth,height=2.40cm,keepaspectratio,trim=225 342 181 365,clip]{FIGURES/LEVELSET/ice_exploded.png}
+  \alt<3->{\includegraphics[width=\linewidth,height=2.40cm,keepaspectratio,trim=225 342 181 365,clip]{FIGURES/LEVELSET/ice_exploded.png}}{\tikz\node[opacity=0.15,inner sep=0pt]{\includegraphics[width=\linewidth,height=2.40cm,keepaspectratio,trim=225 342 181 365,clip]{FIGURES/LEVELSET/ice_exploded.png}};}
   \vspace{0.09cm}
 
   \raggedright\scriptsize
@@ -347,18 +442,21 @@ prescribed by the thermodynamic results.};
   \vspace{0.07cm}
 
   Surface smoothing and reconstruction while preserving the clean surface;\\ $\sim$20 min (serial bottleneck).
+ }
  \end{column}
 \end{columns}
 \vspace{0.32cm}
+\onslide<4->{%
 \begin{center}
 \begin{tikzpicture}
 \node[fill=champsBlue!7, rounded corners=4pt, text width=0.95\textwidth,
       inner xsep=0.1cm, inner ysep=0.2cm, align=center] {%
   {\color{champsBlue}\bfseries Body-Fitted Volume Remeshing}\\[0.1cm]
   {\small Automated Pointwise mesh update $\longrightarrow$
-   recompute flow and impingement for the \textbf{next ice layer}.}};
+   recompute flow and impingement for the \textbf{\color{champsBlue}next ice layer}.}};
 \end{tikzpicture}
 \end{center}
+}
 \vfill
 {\centering\tiny\color{gray}
 Typical reported times vary with mesh size and workstation; 3D level set and extraction run locally.\par}
@@ -405,6 +503,7 @@ Typical reported times vary with mesh size and workstation; 3D level set and ext
 Implicit evolution handles concave, merging ice features without explicit surface entanglement.};
 \end{tikzpicture}
 \end{center}
+\SlideRef{lavoieThermo}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -413,8 +512,10 @@ Implicit evolution handles concave, merging ice features without explicit surfac
 \begin{frame}[t]{IPW1 Case 362: Three-Dimensional Scallop Formation}
 \vspace{0.05cm}
 {\centering\scriptsize\color{champsBlue}\bfseries
-30$^\circ$ swept NACA 0012 \quad LWC $=0.5$ g/m$^3$ \quad MVD $=34.7\,\mu$m (Workshop distribution)\\[2pt]
-$T_\infty=266$ K \quad Exposure time $=20$ min \quad $k_s/c=0.001$ \quad 10 accretion layers
+30$^\circ$ swept NACA 0012 \quad
+$\bm{M_\infty=0.31}$ \quad $\bm{Re=6.7\times10^6}$ \quad \textbf{AoA} $\bm{=0^\circ}$ \quad $\bm{c_\mathrm{ref}=0.9144}$ m \quad
+$T_\infty=266$ K\\[2pt]
+LWC $=0.5$ g/m$^3$ \quad MVD$^*$ $=34.7\,\mu$m \quad Exposure time $=20$ min \quad $k_s/c=0.001$ \quad 10 accretion layers
 \par}
 \vspace{0.10cm}
 \begin{columns}[c,onlytextwidth]
@@ -443,7 +544,10 @@ Multilayer level-set evolution captures complex
 spanwise ice features while maintaining a conformal extracted surface.};
 \end{tikzpicture}
 \end{center}
-\SlideRef{laurendeau2022summary,broeren2016ice}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,font=\tiny,text=gray,inner sep=0pt]
+      at ([xshift=0.1cm,yshift=0.27cm]current page.south west) {\cite{laurendeau2022summary,broeren2016ice}\qquad $^*$Workshop droplet distribution (7 bins).};
+\end{tikzpicture}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -544,7 +648,7 @@ representation, accretion-layer count, and mesh resolution.}
 \begin{tikzpicture}
 \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
       text width=\textwidth-0.2cm, inner sep=3pt, align=center, font=\small] {%
-\textbf{Physical inputs and numerical resolution strongly
+\textbf{\color{champsBlue}Physical inputs and numerical resolution strongly
 influence the predicted 3D ice morphology.}};
 \end{tikzpicture}
 \end{center}
@@ -679,8 +783,7 @@ influence the predicted 3D ice morphology.}};
 \begin{tikzpicture}
 \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
       text width=\textwidth-0.2cm, inner sep=3pt, align=center, font=\small] {%
-More recently, the framework was applied to a broader range of 3D benchmarks,
-yielding \textbf{good agreement with experimental ice shapes}.\\[1pt]
+More recently, the framework was applied to a broader range of 3D benchmarks.\\[1pt]
 {\scriptsize 5 ice-accretion layers \;$\vert$\; workshop-prescribed droplet-size distributions}};
 \end{tikzpicture}
 \end{center}

@@ -20,7 +20,7 @@
 {\small Aircraft manufacturers strive to develop
 \textbf{\color{champsBlue}lighter and more
 efficient aircraft}, while ensuring
-\textbf{safe operation} under a wide range
+\textbf{\color{champsBlue}safe operation} under a wide range
 of atmospheric conditions.}
 
 \vspace{0.2cm}
@@ -70,7 +70,7 @@ remains a major concern.}
 ] {
     \textbf{\color{champsBlue}
     Supercooled droplets}
-    freeze and accumulate on aircraft surfaces,\\
+    impinge, freeze, and accumulate on aircraft surfaces,\\
     altering their geometry and aerodynamic behavior.
 };
 
@@ -97,8 +97,8 @@ and degraded handling qualities}
 Flight Safety Risks}
 
 \vspace{0.08cm}
-{\small\justifying Potential loss of control
-and catastrophic accidents}
+{\small\centering Potential loss of control\\
+and catastrophic accidents\par}
 \end{column}
 
 \end{columns}
@@ -197,12 +197,64 @@ under icing conditions.}
 \textbf{\color{champsBlue}
 Numerical simulations complement experimental
 testing and\\ motivate the development of
-accurate, robust ice-accretion frameworks.}
+accurate and robust ice-accretion frameworks.}
 };
 \end{tikzpicture}
 \end{center}
 
 \SlideRef{FAAAppendixC,FAAAppendixO,potapczuk2013aircraft,wright2008user}
+\end{frame}
+
+% ---------------------------------------------------------
+% Quasi-steady ice-accretion workflow
+% ---------------------------------------------------------
+\begin{frame}{Numerical Ice-Accretion Modeling}
+
+\begin{columns}[c,onlytextwidth]
+
+% LEFT: steps, highlighted one at a time
+\begin{column}{0.58\textwidth}
+\IcingText{01 \quad Geometry and Mesh Representation}
+{Definition of the initial geometry using
+a \textbf{\color{champsBlue}body-fitted} or
+\textbf{\color{champsBlue}immersed-boundary} approach.}\par\vspace{0.22cm}
+\IcingText{02 \quad Aerodynamic Flow}
+{Air velocity ${\color{champsBlue}\bm{\mathbf{u}_a}}$, pressure ${\color{champsBlue}\bm{p}}$,
+temperature ${\color{champsBlue}\bm{T}}$, and heat-transfer
+coefficient \textbf{\color{champsBlue}HTC}.}\par\vspace{0.22cm}
+\IcingText{03 \quad Droplet Impingement}
+{\textbf{\color{champsBlue}Droplet trajectories} and collection
+efficiency ${\color{champsBlue}\bm{\beta}}$, yielding the
+impinging water mass flux
+${\color{champsBlue}\bm{\dot{m}_{\mathrm{imp}}}}$.}\par\vspace{0.22cm}
+\IcingText{04 \quad Thermodynamics and Ice Growth}
+{Surface mass and energy balances
+yielding the ice accretion rate
+${\color{champsBlue}\bm{\dot{m}_{\mathrm{ice}}}}$ and
+ice thickness ${\color{champsBlue}\bm{h_{\mathrm{ice}}}}$.}\par\vspace{0.22cm}
+\IcingText{05 \quad Geometry and Mesh Update}
+{Update the ice geometry and adapt
+the computational representation
+for the next accretion step.}
+\end{column}
+
+% RIGHT: one image at a time, centred
+\begin{column}{0.40\textwidth}
+\centering
+\only<1>{%
+  {\scriptsize\color{champsBlue}\bfseries Body-fitted}\par\vspace{0.05cm}
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}\fbox{\includegraphics[width=\linewidth,height=2.95cm,keepaspectratio]{FIGURES/INTRODUCTION/meshLE_BF}}}\par\vspace{0.08cm}
+  {\scriptsize\color{champsBlue}\bfseries Immersed boundary}\par\vspace{0.05cm}
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}\fbox{\includegraphics[width=\linewidth,height=2.95cm,keepaspectratio]{FIGURES/INTRODUCTION/meshLE_IBM}}}}%
+\only<2>{\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio,trim=0 0 0 56,clip]{FIGURES/INTRODUCTION/FLOW}}%
+\only<3>{\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio,trim=0 0 0 56,clip]{FIGURES/INTRODUCTION/DROPLET}}%
+\only<4>{\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio,trim=0 62 0 0,clip]{FIGURES/INTRODUCTION/ACCRETION}}%
+\only<5>{\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio,trim=0 57 0 0,clip]{FIGURES/INTRODUCTION/UPDATE}}%
+\end{column}
+
+\end{columns}
+
+\SlideRef{messingerClassical,guardoneReview}
 \end{frame}
 
 % ---------------------------------------------------------
@@ -233,7 +285,7 @@ $}};
 $\displaystyle
 \tau_{\mathrm{flow}}=\frac{L}{U_\infty}\sim\mathcal{O}(10^{-2}\,\mathrm{s}),\qquad
 \tau_{\mathrm{droplet}}=\frac{\rho_d D^2}{18\mu_a}\sim\mathcal{O}(10^{-3}\,\mathrm{s}),\qquad
-\tau_{\mathrm{ice}}=\frac{L}{V_{\mathrm{ice}}}\sim\mathcal{O}(10^{5}\,\mathrm{s})$
+\tau_{\mathrm{ice}}=\frac{L \rho_{\mathrm{ice}}}{\dot m_{\mathrm{ice}}}\sim\mathcal{O}(10^{4}\,\mathrm{s})$
 \end{center}
 
 \vspace{0.2cm}
@@ -245,69 +297,15 @@ $\displaystyle
     rounded corners=4pt,
     text width=0.9\textwidth,
     inner sep=0.25cm,
-    align=justify
+    align=center
 ] {
-    \centering{\color{champsBlue}\bfseries Quasi-Steady Hypothesis}\\[0.1cm]\justifying
-    The airflow and droplet-impingement solutions are
-    assumed steady during each ice-accretion interval,
-    with the geometry updated between successive intervals.
+    {\color{champsBlue}\bfseries Quasi-Steady Hypothesis}\\[0.1cm]
+    Aerodynamic and droplet impingement solutions are held fixed during each \mbox{ice-accretion} step and recomputed after each geometry update.
 };
 \end{tikzpicture}
 \end{center}
 
 \SlideRef{guardoneReview}
-\end{frame}
-
-% ---------------------------------------------------------
-% Quasi-steady ice-accretion workflow
-% ---------------------------------------------------------
-\begin{frame}{Numerical Ice-Accretion Modeling}
-
-\begin{columns}[c,onlytextwidth]
-
-% LEFT: steps, highlighted one at a time
-\begin{column}{0.58\textwidth}
-\IcingText{01 \quad Geometry and Mesh Representation}
-{Definition of the initial geometry using
-a \textbf{body-fitted} or
-\textbf{immersed-boundary} approach.}\par\vspace{0.22cm}
-\IcingText{02 \quad Aerodynamic Flow}
-{Air velocity $\mathbf{u}_a$, pressure $p$,
-temperature $T$, and heat-transfer
-coefficient (HTC).}\par\vspace{0.22cm}
-\IcingText{03 \quad Droplet Impingement}
-{Droplet trajectories and collection
-efficiency $\beta$, yielding the
-impinging water mass flux
-$\dot{m}_{\mathrm{imp}}$.}\par\vspace{0.22cm}
-\IcingText{04 \quad Thermodynamics and Ice Growth}
-{Surface mass and energy balances
-yielding the ice accretion rate
-$\dot{m}_{\mathrm{ice}}$ and
-ice thickness $h_{\mathrm{ice}}$.}\par\vspace{0.22cm}
-\IcingText{05 \quad Geometry and Mesh Update}
-{Update the ice geometry and adapt
-the computational representation
-for the next accretion step.}
-\end{column}
-
-% RIGHT: one image at a time, centred
-\begin{column}{0.40\textwidth}
-\centering
-\only<1>{%
-  {\scriptsize\color{champsBlue}\bfseries Body-fitted}\par\vspace{0.05cm}
-  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}\fbox{\includegraphics[width=\linewidth,height=2.95cm,keepaspectratio]{FIGURES/INTRODUCTION/meshLE_BF}}}\par\vspace{0.08cm}
-  {\scriptsize\color{champsBlue}\bfseries Immersed boundary}\par\vspace{0.05cm}
-  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}\fbox{\includegraphics[width=\linewidth,height=2.95cm,keepaspectratio]{FIGURES/INTRODUCTION/meshLE_IBM}}}}%
-\only<2>{\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio,trim=0 0 0 56,clip]{FIGURES/INTRODUCTION/FLOW}}%
-\only<3>{\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio,trim=0 0 0 56,clip]{FIGURES/INTRODUCTION/DROPLET}}%
-\only<4>{\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio,trim=0 62 0 0,clip]{FIGURES/INTRODUCTION/ACCRETION}}%
-\only<5>{\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio,trim=0 57 0 0,clip]{FIGURES/INTRODUCTION/UPDATE}}%
-\end{column}
-
-\end{columns}
-
-\SlideRef{messingerClassical,guardoneReview}
 \end{frame}
 
 \begin{frame}{Quasi-Steady Ice-Accretion Framework}
@@ -348,7 +346,7 @@ for the next accretion step.}
 \begin{tikzpicture}
 \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
       text width=0.90\textwidth, inner sep=3pt, align=center, font=\small] {%
-  \textbf{Geometry feedback matters:} multilayer simulations can capture the development of more complex ice features.};
+  \textbf{\color{champsBlue}Geometry feedback matters:} multilayer simulations can capture the development of more complex ice features.};
 \end{tikzpicture}
 \end{center}
 \SlideRef{bourgault-coteMultilayerAirfoilIce2019,radenac2024workflow}
@@ -423,6 +421,10 @@ often resulting in complex horn-like shapes.\par}
 \fill[red!80!black] (0.83\textwidth,-3pt) -- (0.845\textwidth,0) -- (0.83\textwidth,3pt) -- cycle;
 \node[fill=white, inner xsep=4pt, inner ysep=1pt, font=\scriptsize\bfseries, text=champsBlue]
   at (0.5\textwidth,0) {Increasing Ambient Temperature};
+\node[anchor=east, font=\scriptsize\bfseries, text=blue!70!black]
+  at (0.155\textwidth,0) {$T_\infty \approx -20\,^\circ\mathrm{C}$};
+\node[anchor=west, font=\scriptsize\bfseries, text=red!80!black]
+  at (0.85\textwidth,0) {$T_\infty \approx -5\,^\circ\mathrm{C}$};
 \end{tikzpicture}\par
 \vspace{0.08cm}
 
@@ -455,22 +457,22 @@ in aircraft certification requirements (Appendix O).\par}
 \IcingText{01 \quad Droplet Impingement}
 {Lagrangian tracking naturally captures individual
 droplet dynamics and enables SLD modeling.
-\textbf{How can it remain efficient and scalable
+\textbf{\color{champsBlue}How can it remain efficient and scalable
 for complex 3D configurations?}}
 \par\vspace{0.2cm}
 
 \IcingText{02 \quad Geometry Evolution}
 {Direct surface-node displacement can lead to
 mesh degradation and entanglement.
-\textbf{How can complex 3D ice geometries be evolved
+\textbf{\color{champsBlue}How can complex 3D ice geometries be evolved
 robustly over successive accretion layers?}}
 \par\vspace{0.2cm}
 
 \IcingText{03 \quad Geometry Representation}
 {Body-fitted approaches require repeated
 flow-mesh deformation or remeshing.
-\textbf{How can immersed-boundary methods reduce
-these constraints while achieving comparable accuracy?}}
+\textbf{\color{champsBlue}Can immersed-boundary methods achieve comparable
+ice-accretion predictions without these constraints?}}
 \end{column}
 
 % RIGHT: one illustration per challenge
@@ -515,12 +517,13 @@ these constraints while achieving comparable accuracy?}}
     align=center
 ] {
     {\color{champsBlue}\bfseries Overall Objective}\\[0.12cm]
-    Improve the \textbf{robustness and efficiency of
+    Improve the \textbf{\color{champsBlue}robustness and efficiency of
     three-dimensional multilayer ice-accretion simulations},
     with an emphasis on complex geometry evolution.
 };
 \end{tikzpicture}
 \end{center}
+\pause
 
 \vspace{0.30cm}
 

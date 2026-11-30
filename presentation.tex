@@ -212,6 +212,9 @@ arc = 0mm
 \end{frame}
 
 \begin{frame}{Table of Contents}
+\setbeamertemplate{section in toc}{%
+  {\color{champsBlue}\bfseries\itshape\ifnum\inserttocsectionnumber<10 0\fi\inserttocsectionnumber}%
+  \quad{\color{champsBlue}\inserttocsection}\par}
 \Large
 \tableofcontents
 \end{frame}

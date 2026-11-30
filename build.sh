@@ -1,0 +1,1 @@
+pdfpc -S -s presentation.pdf

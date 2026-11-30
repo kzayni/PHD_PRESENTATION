@@ -5,57 +5,49 @@
 \begin{frame}{Droplet Impingement: Collection Efficiency}
 \vspace{0.08cm}
 
-The droplet solver determines the \textbf{local water mass flux}
+The droplet solver determines the \textbf{\color{champsBlue}local water mass flux}
 reaching the aircraft surface.
 
-\vspace{0.08cm}
+\vspace{0.3cm}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{0.43\textwidth}
+\begin{column}{0.53\textwidth}
 {\color{champsBlue}\bfseries Collection Efficiency}
 
 \vspace{0.04cm}
 \small
-The ratio of local impinging water flux to the
-freestream water flux:\par\vspace{0.05cm}
-{\centering$\displaystyle\beta = \frac{\dot m_{\mathrm{imp}}}{\mathrm{LWC}\,U_\infty}$\par}
+Local concentration of
+impinging water relative to the freestream water flux:\par\vspace{0.05cm}
+{\centering$\displaystyle\beta = \frac{A_\infty}{A_{\mathrm{imp}}}\quad[-]$\par}
 
-\vspace{0.1cm}
+\vspace{0.35cm}
+\onslide<2->{%
 {\color{champsBlue}\bfseries Water Mass Flux}\par
 Accounting for the cloud liquid water content
-(LWC, in g/m$^3$):\par\vspace{0.05cm}
-{\centering$\boxed{\dot m_{\mathrm{imp}}=\beta\,\mathrm{LWC}\,U_\infty}$\par}
+(LWC):\par\vspace{0.25cm}
+{\centering$\boxed{\dot m_{\mathrm{imp}}=\beta\,\mathrm{LWC}\,U_\infty\quad[\mathrm{kg\,m^{-2}\,s^{-1}}]}$\;%
+\tikz[baseline=-0.6ex]{\draw[-{Stealth[length=7pt,width=7pt]},line width=2pt,red!80!black,line cap=round] (0,0) -- (0.9,0);}\;%
+\parbox[c]{2.5cm}{\raggedright\scriptsize\bfseries\color{red!80!black}Output to thermodynamics solver}\par}
+}
 \end{column}
 
-\begin{column}{0.54\textwidth}
+\begin{column}{0.45\textwidth}
 \centering
 \includegraphics[
     width=\linewidth,
-    height=0.43\textheight,
+    height=0.50\textheight,
     keepaspectratio
 ]{FIGURES/LAGRANGIAN/DROP_STREAM_TUBE}
-
-\vspace{0.05cm}
-{\small
-$\displaystyle\beta = \frac{A_\infty}{A_{\mathrm{imp}}}$
-}
 \end{column}
 \end{columns}
 
-\vspace{0.04cm}
+\vspace{0.35cm}
+\onslide<3->{%
 {\color{champsBlue}\bfseries Droplet-Size Distribution}\par
 \vspace{0.03cm}
 {\small
-Either a single \textbf{Mean Volume Diameter (MVD)} or a \textbf{distribution} of bins simulated sequentially and weighted by their fraction of the total LWC.\par}
+Either a single \textbf{\color{champsBlue}Mean Volume Diameter (MVD)} or a \textbf{\color{champsBlue}distribution} of diameters simulated sequentially and weighted by their fraction of the total LWC.\par}
+}
 
-\vfill
-\begin{center}
-\begin{tikzpicture}
-\node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
-      text width=0.90\textwidth, inner sep=3pt, align=center, font=\small] {%
-  \textbf{Output to thermodynamics:}
-  $\dot m_{\mathrm{imp}}$ on the exposed aircraft surface.};
-\end{tikzpicture}
-\end{center}
 \SlideRef{bourgault1999finite,bellosta2023lagrangian}
 \end{frame}
 
@@ -133,6 +125,7 @@ on the airflow.
 
 % RIGHT COLUMN
 \begin{column}{0.48\textwidth}
+\onslide<2->{%
 
 {\color{champsBlue}\bfseries
 Droplet Inertia: Stokes Number}
@@ -165,6 +158,7 @@ Droplet inertia becomes dominant,
 leading to greater deviations
 from airflow streamlines.
 }
+}
 
 \end{column}
 
@@ -172,15 +166,17 @@ from airflow streamlines.
 
 \vfill
 
+\onslide<3->{%
 \begin{center}
 \begin{tikzpicture}
 \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
       text width=0.90\textwidth, inner sep=3pt, align=center, font=\small] {%
-\textbf{The aerodynamic solution drives
+\textbf{\color{champsBlue}The aerodynamic solution drives
 droplet transport, while droplet inertia
 governs their response to the flow.}};
 \end{tikzpicture}
 \end{center}
+}
 
 \SlideRef{clift2005bubbles}
 \end{frame}
@@ -239,7 +235,7 @@ Continuum equations on the computational mesh.
 \colorbox{champsBlue!7}{%
 \parbox{0.94\linewidth}{\vspace{0.09cm}\centering\scriptsize
 \textbf{Advantage:} direct access to impact / SLD physics.\\[1pt]
-\textbf{Trade-off:} potentially costly, irregular tracking.
+\textbf{Trade-off:} potentially costly, high memory usage.
 \vspace{0.09cm}}}
 \end{column}
 \begin{column}{0.48\textwidth}
@@ -274,14 +270,6 @@ where they contribute to surface impingement.
 \begin{columns}[T,onlytextwidth]
   \begin{column}{0.485\textwidth}
     \centering
-    \LDIhead{Optional: Eulerian-Guided Initialization}\par
-    \vspace{0.10cm}
-    \includegraphics[width=0.97\linewidth,height=2.6cm,keepaspectratio,trim=0 0 210 0,clip]{FIGURES/LAGRANGIAN/seedingPlane-eps-converted-to.pdf}\par
-    \vspace{0.02cm}
-    {\small Backtrack using Eulerian droplet velocities from the surface to identify the initial upstream seeding region.\par}
-  \end{column}
-  \begin{column}{0.485\textwidth}
-    \centering
     \LDIhead{Main Enhancement: Adaptive Refinement}\par
     \vspace{0.10cm}
     \includegraphics[width=0.97\linewidth]{FIGURES/LAGRANGIAN/seeding_grid_overview.png}\par
@@ -290,9 +278,19 @@ where they contribute to surface impingement.
     \vspace{0.02cm}
     {\small Refine seeding cells associated with impacting trajectories; reuse previously computed droplets.\par}
   \end{column}
+  \begin{column}{0.485\textwidth}
+  \onslide<2->{%
+    \centering
+    \LDIhead{Optional: Eulerian-Guided Initialization}\par
+    \vspace{0.10cm}
+    \alt<2->{\includegraphics[width=0.97\linewidth,height=2.6cm,keepaspectratio,trim=0 0 210 0,clip]{FIGURES/LAGRANGIAN/seedingPlane-eps-converted-to.pdf}}{\tikz\node[opacity=0.15,inner sep=0pt]{\includegraphics[width=0.97\linewidth,height=2.6cm,keepaspectratio,trim=0 0 210 0,clip]{FIGURES/LAGRANGIAN/seedingPlane-eps-converted-to.pdf}};}\par
+    \vspace{0.02cm}
+    {\small Backtrack using Eulerian droplet velocities from the surface to identify the initial upstream seeding region.\par}
+  }
+  \end{column}
 \end{columns}
 \vfill
-\LDIbottom{\textbf{Goal:} converged collection efficiency with far fewer unnecessary trajectories.\\[2pt]\textbf{Example:} from 10k to 262k seeding nodes (vs.\ 2.5M uniform): \textcolor{green!50!black}{\textbf{$\approx$90\% fewer droplets}}}
+\onslide<3->{\LDIbottom{\textbf{\color{champsBlue}Goal:} converged collection efficiency with far fewer unnecessary trajectories.\\[2pt]\textbf{\color{champsBlue}Example:} from 10k to 262k seeding nodes (vs.\ 2.5M uniform): \textcolor{green!50!black}{\textbf{$\approx$90\% fewer droplets}}}}
 \SlideRef{ZAYNI2026112019}
 \end{frame}
 
@@ -310,7 +308,7 @@ where they contribute to surface impingement.
 \textbf{Stopping criterion} (successive passes $k-1$, $k$):\par
 \vspace{0.25cm}
 {\centering
-  $\displaystyle\left|\int_S \beta^{(k)}\,dS-\int_S \beta^{(k-1)}\,dS\right| < 10^{-5}$\par}
+  $\displaystyle\left|\int_S \beta^{(k)}\,dS-\int_S \beta^{(k-1)}\,dS\right| < {\color{green!50!black}10^{-5}}$\par}
 \vspace{0.3cm}
 {\color{champsBlue}Previously computed trajectories are cached and reused.}
 \SlideRef{ZAYNI2026112019}
@@ -324,18 +322,15 @@ where they contribute to surface impingement.
     \centering
     \includegraphics[width=0.99\linewidth,height=3.42cm,keepaspectratio]{FIGURES/LAGRANGIAN/Trackingface2face-eps-converted-to.pdf}\par
     \vspace{0.09cm}
-    {\small Successive \textbf{ray--face intersections} identify the next cell through mesh connectivity.\par}
+    {\small Successive \textbf{\color{champsBlue}ray--face intersections} identify the next cell through mesh connectivity.\par}
   \end{column}
   \begin{column}{0.51\textwidth}
     \LDIhead{Numerical Integration}\par
     \vspace{0.05cm}
-    \begin{itemize}\small\setlength\itemsep{0.08cm}
-      \item \textbf{Iterative BDF2} for droplet velocity.
-      \item Time step set by the \textbf{local residence time inside the cell}.
-      \item Droplet position localization through \textbf{facet intersections}.
-      \item Direct identification of surface impact faces.
+    \begin{itemize}\small
+      \item \textbf{\color{champsBlue}Iterative BDF2} for droplet velocity.
     \end{itemize}
-    \vspace{0.15cm}
+    \vspace{0.08cm}
     {\centering
     $\boxed{\displaystyle\mathbf{u}_d^n=\frac{F\mathbf{u}_a-b\,\mathbf{u}_d^{n-1}-c\,\mathbf{u}_d^{n-2}+\mathbf{g}}{a+F}}$\par
     \vspace{0.12cm}
@@ -347,6 +342,12 @@ where they contribute to surface impingement.
     F&=\frac{3C_D\rho_a\left\|\mathbf{u}_a-\mathbf{u}_d\right\|}{4\rho_d D}
     \end{aligned}$\par}
     }
+    \vspace{0.12cm}
+    \begin{itemize}\small\setlength\itemsep{0.08cm}
+      \item Time step set by the \textbf{\color{champsBlue}local residence time inside the cell}.
+      \item Droplet position localization through \textbf{\color{champsBlue}facet intersections}.
+      \item Direct identification of \textbf{\color{champsBlue}surface impact faces}.
+    \end{itemize}
   \end{column}
 \end{columns}
 \vfill
@@ -366,59 +367,93 @@ where they contribute to surface impingement.
   \begin{column}{0.51\textwidth}
     \LDIhead{Triangular Faces}\par
     \vspace{0.10cm}
-    {\small Planar: standard \textbf{M\"oller--Trumbore} ray--triangle intersection.}\par
+    {\small Planar: standard \textbf{\color{champsBlue}M\"oller--Trumbore} ray--triangle intersection.}\par
     \vspace{0.24cm}
     \LDIhead{Quadrilateral Faces}\par
     \vspace{0.12cm}
-    {\small Quad vertices need not be coplanar. Two strategies:}\par
+    {\small Quad vertices are not necessarily coplanar. Two strategies:}\par
     \begin{enumerate}\setlength\itemsep{0.15cm}
-      \item Split into \textbf{two triangles}: simple, but introduces an artificial diagonal.
-      \item Treat the face as a \textbf{bilinear patch}: geometry represented continuously.
+      \item Split into \textbf{\color{champsBlue}two triangles}: simple, but introduces an artificial diagonal.
+      \item Treat the face as a \textbf{\color{champsBlue}bilinear patch}: geometry represented continuously through \((u,v)\).
     \end{enumerate}
-    \vspace{0.10cm}
-    \[\mathbf p(u,v)=(1-v)\mathbf P_a(u)+v\mathbf P_b(u)\]
-    \vspace{-0.08cm}
-    {\centering\footnotesize Find \((t,u,v)\) such that \(\mathbf O+t\mathbf D=\mathbf p(u,v)\).\\[1pt]$\Rightarrow$ leads to a \textbf{quadratic equation}, solved by Ramsey et al.\par}
   \end{column}
 \end{columns}
-\vfill
-\LDIbottom{Repeated face intersections make the ray--facet algorithm a computational bottleneck.}
+
+\vspace{0.12cm}
+\noindent
+\begin{minipage}[c]{0.72\textwidth}
+  \centering\small
+  $\mathbf p(u,v)=(1-u)(1-v)\mathbf P_{00}+u(1-v)\mathbf P_{10}+(1-u)v\,\mathbf P_{01}+uv\,\mathbf P_{11}$\par
+  \vspace{0.02cm}
+  \tikz\draw[-{Stealth[length=6pt,width=6pt]},line width=1.6pt,red!80!black,line cap=round] (0,0) -- (0,-0.45);\par
+  \vspace{0.02cm}
+  {\footnotesize Find \((t,u,v)\) such that \(\mathbf O+t\mathbf D=\mathbf p(u,v)\)\\[1pt]
+  $\Rightarrow$ leads to a \textbf{\color{champsBlue}quadratic equation}, solved by Ramsey et al.\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.24\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=2.2cm,keepaspectratio]{FIGURES/LAGRANGIAN/GARP_STEP_0}
+\end{minipage}
 \SlideRef{ZAYNI2026112019}
 \end{frame}
 
 % 5 / 8 --------------------------------------------------------------
-\begin{frame}[t]{GARP: Fast Ray--Bilinear Patch Intersection}
+\begin{frame}[t]{GARP: Geometric Approach to Ray/Bilinear Patch Intersections}
+
 \vspace{0.06cm}
+
+
+
 \begin{columns}[T,onlytextwidth]
   \begin{column}{0.31\textwidth}
     \centering
     \LDIhead{1. Define Geometry}\par\vspace{0.10cm}
-    \includegraphics[width=0.98\linewidth,height=2.70cm,keepaspectratio]{FIGURES/LAGRANGIAN/GARP_STEP_0}\par
+    \includegraphics[width=0.98\linewidth,height=2.6cm,keepaspectratio]
+    {FIGURES/LAGRANGIAN/GARP_STEP_0}\par
     {\scriptsize Ray and parametric bilinear patch.\par}
   \end{column}
+
   \begin{column}{0.31\textwidth}
     \centering
     \LDIhead{2. Determine \(u\)}\par\vspace{0.10cm}
-    \includegraphics[width=0.98\linewidth,height=2.70cm,keepaspectratio]{FIGURES/LAGRANGIAN/GARP_STEP_1}\par
-    {\scriptsize Coplanarity of a ruling segment and ray (quadratic).\par}
+    \includegraphics[width=0.98\linewidth,height=2.6cm,keepaspectratio]
+    {FIGURES/LAGRANGIAN/GARP_STEP_1}\par
+    {\scriptsize Identify the coplanar ruling by solving
+    a quadratic equation.\par}
   \end{column}
+
   \begin{column}{0.31\textwidth}
     \centering
     \LDIhead{3. Determine \(v,t\)}\par\vspace{0.10cm}
-    \includegraphics[width=0.98\linewidth,height=2.70cm,keepaspectratio]{FIGURES/LAGRANGIAN/GARP_STEP_2}\par
-    {\scriptsize Solve ray--segment geometry; select nearest valid hit.\par}
+    \includegraphics[width=0.98\linewidth,height=2.6cm,keepaspectratio]
+    {FIGURES/LAGRANGIAN/GARP_STEP_2}\par
+    {\scriptsize Solve the line--line intersection
+    and select the nearest valid hit.\par}
   \end{column}
 \end{columns}
-\vspace{0.18cm}
+
+\vspace{0.10cm}
+{\centering
+\tikz\node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
+      text width=0.92\textwidth, inner sep=3pt, align=center, font=\small]{%
+\textbf{\color{champsBlue}Key idea:}
+Exploit the ruled-surface property of bilinear patches
+to reduce the ray--surface intersection problem
+to a line--line intersection problem.};\par}
+\vspace{0.04cm}
+
 \begin{center}
- {\small\color{champsBlue}\bfseries Execution-Time Reduction (1 million random ray--patch tests)}\par
- \vspace{0.09cm}
- \begin{tabular}{lcc}
-  & \textbf{vs. two triangles} & \textbf{vs. Ramsey} \\
-  Ramsey bilinear patch & 51.3\% & -- \\
-  \rowcolor{green!18}\textbf{GARP bilinear patch} & \textbf{58.2\%} & \textbf{14.2\%} \\
- \end{tabular}
+  {\small\color{champsBlue}\bfseries
+  Execution-Time Reduction (1 million random ray--patch tests)}\par
+  \vspace{0.09cm}
+  \begin{tabular}{lcc}
+    & \textbf{vs. two triangles} & \textbf{vs. Ramsey} \\
+    Ramsey bilinear patch & 51.3\% & -- \\
+    \rowcolor{green!18}
+    \textbf{GARP bilinear patch} & \textbf{58.2\%} & \textbf{14.2\%} \\
+  \end{tabular}
 \end{center}
+
 \SlideRef{ZAYNI2026112019}
 \end{frame}
 
@@ -428,9 +463,9 @@ where they contribute to surface impingement.
 \vspace{0.08cm}
 
 {\small
-Droplets are \textbf{initially distributed} among
-the available computational resources.
-Essential tracking data are \textbf{replicated across locales}
+Droplets are \textbf{\color{champsBlue}initially distributed} among
+locales (compute nodes on the cluster).
+Essential tracking data are \textbf{\color{champsBlue}replicated across locales}
 to minimize inter-node communication.
 }
 
@@ -464,7 +499,7 @@ to minimize inter-node communication.
         {\color{champsBlue}\bfseries Locale \i}\\[0.12cm]
         Local flow partition\\
         Other locales' data\\[0.08cm]
-        \textbf{Assigned droplets}
+        \textbf{\color{champsBlue}Assigned droplets}
     };
 
     \draw[->,champsBlue!75,thick]
@@ -479,11 +514,11 @@ to minimize inter-node communication.
 \begin{columns}[T,onlytextwidth]
   \begin{column}{0.48\textwidth}
     \LDIhead{Work Distribution}\par
-    {\small \textbf{Longest Processing Time (LPT) scheduling}: assign expensive trajectories first; refine runtime estimates between adaptive seeding passes.}\par
+    {\small \textbf{\color{champsBlue}Longest Processing Time (LPT) scheduling}: assign expensive trajectories first; refine runtime estimates between adaptive seeding passes.}\par
   \end{column}
   \begin{column}{0.48\textwidth}
     \LDIhead{Data Locality}\par
-    {\small Local access to flow and mesh information avoids remote reads at the cost of \textbf{increased memory usage}.}\par
+    {\small Local access to flow and mesh information avoids remote reads at the cost of \textbf{\color{champsBlue}increased memory usage}.}\par
   \end{column}
 \end{columns}
 
@@ -500,36 +535,34 @@ to minimize inter-node communication.
 
 \begin{columns}[T,onlytextwidth]
 
-% SPEEDUP
-\begin{column}{0.49\textwidth}
+% GEOMETRY
+\begin{column}{0.32\textwidth}
 \centering
+{\color{champsBlue}\bfseries Geometry}
 
+\vspace{0.05cm}
+
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{FIGURES/LAGRANGIAN/WING_GEOMETRY.png}
+\end{column}
+
+% SPEEDUP
+\begin{column}{0.32\textwidth}
+\centering
 {\color{champsBlue}\bfseries Speedup}
 
 \vspace{0.05cm}
 
-\includegraphics[
-    width=\linewidth,
-    height=0.56\textheight,
-    keepaspectratio
-]{FIGURES/LAGRANGIAN/SpeedUp}
-
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{FIGURES/LAGRANGIAN/SpeedUp}
 \end{column}
 
 % EFFICIENCY
-\begin{column}{0.49\textwidth}
+\begin{column}{0.32\textwidth}
 \centering
-
 {\color{champsBlue}\bfseries Parallel Efficiency}
 
 \vspace{0.05cm}
 
-\includegraphics[
-    width=\linewidth,
-    height=0.56\textheight,
-    keepaspectratio
-]{FIGURES/LAGRANGIAN/Efficiency}
-
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{FIGURES/LAGRANGIAN/Efficiency}
 \end{column}
 
 \end{columns}
@@ -542,7 +575,9 @@ to minimize inter-node communication.
 \quad $\vert$ \quad
 12.8 million droplets
 \quad $\vert$ \quad
-384--3072 cores (2--16 nodes)\\[1pt]
+384--3072 cores (2--16 nodes)
+\quad $\vert$ \quad
+\textbf{Metric:} Total execution time\\[1pt]
 \textbf{Trillium:} 2 $\times$ AMD EPYC 9655 per node (192 cores/node)
 }
 \end{center}
@@ -569,25 +604,28 @@ Good strong-scaling performance on distributed-memory HPC systems.};
     \centering
     \LDIhead{Pre-Impact: Deformation}\par
     \vspace{0.08cm}
-    \includegraphics[width=\linewidth,height=3.9cm,keepaspectratio]{FIGURES/LAGRANGIAN/DROPLET_DEFORMATION.jpg}\par
+    \includegraphics[width=\linewidth,height=4.55cm,keepaspectratio]{FIGURES/LAGRANGIAN/DROPLET_DEFORMATION.jpg}\par
     \vspace{0.08cm}
-    {\small\textbf{Second-order effect:} changes effective drag, hence velocity and trajectory.\par}
-    \vspace{0.12cm}
-    \tikz\node[fill=champsBlue!7, rounded corners=4pt, inner xsep=0.3cm, inner ysep=0.12cm, font=\small]{$C_D=(1-f)C_{D,\mathrm{sphere}}+fC_{D,\mathrm{disk}}$};\par
+    {\small\textbf{\color{champsBlue}Second-order effect:} changes effective drag, hence velocity and trajectory.\par}
+    \vspace{0.05cm}
+    \tikz\node[fill=champsBlue!7, rounded corners=4pt, inner xsep=0.3cm, inner ysep=0.08cm, font=\small]{$C_D=(1-f)C_{D,\mathrm{sphere}}+fC_{D,\mathrm{disk}},\quad f=f(Re,We)$};\par
   \end{column}
   \begin{column}{0.48\textwidth}
     \centering
     \LDIhead{At Impact: Splashing}\par
     \vspace{0.08cm}
-    \includegraphics[width=\linewidth,height=3.9cm,keepaspectratio]{FIGURES/LAGRANGIAN/DROPLET_SPLASHING.png}\par
+    \includegraphics[width=\linewidth,height=4.55cm,keepaspectratio]{FIGURES/LAGRANGIAN/DROPLET_SPLASHING.png}\par
     \vspace{0.08cm}
-    {\small\textbf{First-order effect:} a semi-empirical impact model predicts how much water is retained.\par}
-    \vspace{0.12cm}
-    \tikz\node[fill=champsBlue!7, rounded corners=4pt, inner xsep=0.3cm, inner ysep=0.12cm, font=\small]{$\beta_{\mathrm{retained}}=(1-f_m)\beta_0$};\par
+    {\small\textbf{\color{champsBlue}First-order effect:} a semi-empirical impact model predicts how much water is retained.\par}
+    \vspace{0.05cm}
+    \tikz\node[fill=champsBlue!7, rounded corners=4pt, inner xsep=0.3cm, inner ysep=0.08cm, font=\small]{$\beta_{\mathrm{retained}}=(1-f_m)\beta_0$};\par
   \end{column}
 \end{columns}
-\vfill
-\SlideRef{wright2004semi,trontin2016revisited,honsek2006fensap}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,font=\tiny,text=gray,inner sep=0pt]
+      at ([xshift=0.1cm,yshift=0.27cm]current page.south west)
+      {\cite{wright2004semi,trontin2016revisited,honsek2006fensap}\qquad $We=\frac{\rho_w U_d^2 D}{\sigma_w}$};
+\end{tikzpicture}
 \end{frame}
 
 % ---------------------------------------------------------
@@ -598,8 +636,8 @@ Good strong-scaling performance on distributed-memory HPC systems.};
 \vspace{-0.1cm}
 
 {\small
-Semi-empirical models account for droplet splashing
-and the fraction of water retained after impact.
+Semi-empirical models predict the mass-loss fraction
+resulting from droplet splashing upon impact.
 }
 
 \vspace{0.1cm}
@@ -610,28 +648,20 @@ and the fraction of water retained after impact.
 \begin{column}{0.48\textwidth}
 
 {\color{champsBlue}\bfseries
-Wright et al.}
+LEWICE -- Wright et al.}
 
 \vspace{0.08cm}
 
-{\small Mass-loss coefficient:}
+{\centering\small$\displaystyle\boxed{f_m = 0.7(1-\sin\theta_0)\left[1-e^{-0.0092(K_M-200)}\right]}$\par}
 
-{\small\vspace{-0.25cm}
-\[
-\begin{aligned}
-f_m &= 0.7(1-\sin\theta_0)\\
-&\quad\times
-\left[1-\exp\left(-0.0092(K_M-200)\right)\right]
-\end{aligned}
-\]}
-
-\vspace{-0.12cm}
+\vspace{0.2cm}
 
 {\scriptsize
 Splashing criterion: $K_M>200$,
-$\theta_0<\pi/2$, with\par\vspace{0.03cm}
+$\theta_0<\pi/2$, with\par\vspace{0.15cm}
 {\centering$K_M=\dfrac{0.859\,K^{1/2}\left(\rho_w/\mathrm{LWC}\right)^{1/8}}{\sin^{5/4}(\theta_0)}$,\quad $K=Oh\,Re_d^{5/4}$\par}
 }
+\vspace{0.1cm}
 
 \end{column}
 
@@ -643,17 +673,12 @@ ONERA -- Trontin et al.}
 
 \vspace{0.08cm}
 
-{\small Mass-loss coefficient:}
-
-{\small\vspace{-0.25cm}
-\[
-f_m =
+{\centering\small$\displaystyle\boxed{f_m =
 1-
 g\left(\frac{\theta}{\theta_c}\right)
-f\left(\frac{K_c-K_0}{K_0}\right)
-\]}
+f\left(\frac{K_c-K_0}{K_0}\right)}$\par}
 
-\vspace{0.05cm}
+\vspace{0.2cm}
 
 {\scriptsize
 Splashing criterion:
@@ -664,11 +689,15 @@ $K_c=We\,Oh^{-2/5}>K_0=657$.
 
 \end{columns}
 
-\vspace{0.08cm}
+\vspace{0.1cm}
+{\centering\small
+\tikz\node[fill=champsBlue!7, rounded corners=4pt, inner sep=3pt]{$\beta_{\mathrm{retained}}=(1-f_m)\,\beta_0$};\par}
+\vspace{0.1cm}
 
+\onslide<2->{%
 \hrule
 
-\vspace{0.08cm}
+\vspace{0.25cm}
 
 {\color{champsBlue}\bfseries
 Wright: Secondary-Droplet Reinjection}
@@ -677,19 +706,14 @@ Wright: Secondary-Droplet Reinjection}
 {\centering\small
 $u_{n,\mathrm{post}}=u_{n,\mathrm{imp}}\left(1.075-0.0025\,\alpha_{\mathrm{imp}}\right),\qquad
 u_{t,\mathrm{post}}=u_{t,\mathrm{imp}}\left(0.300-0.0020\,\alpha_{\mathrm{imp}}\right),$\\[0.08cm]
-$D_{\mathrm{new}}=D\,\exp(-0.0281K_M)$\par}
+$D_{\mathrm{new}}=D\,e^{-0.0281K_M}$\par}
 
 \vspace{0.04cm}
 
-{\scriptsize
-The ejected mass is represented by a secondary-droplet
-parcel, tracked until domain exit or reimpingement.
-}
-
 \vfill
 
-\LDIbottom{\textbf{Collection-efficiency correction:}
-\mbox{$\beta_{\mathrm{retained}}=(1-f_m)\,\beta_0$}\\(Wright: secondary reimpingement can also be added).}
+\LDIbottom{The ejected mass is represented by a secondary-droplet parcel, tracked until domain exit or reimpingement.}
+}
 \begin{tikzpicture}[remember picture,overlay]
   \node[anchor=south west,font=\tiny,text=gray,inner sep=0pt]
       at ([xshift=0.1cm,yshift=0.27cm]current page.south west)
@@ -711,11 +735,13 @@ parcel, tracked until domain exit or reimpingement.
   \begin{column}{0.40\textwidth}
     \LDIhead{Wright-Type Splashing Model}\par
     \vspace{0.12cm}
-    \begin{enumerate}\setlength\itemsep{0.16cm}
+    \setbeamertemplate{enumerate item}{{\color{champsBlue}\bfseries\itshape 0\insertenumlabel}}
+    \begin{enumerate}\setlength\itemsep{0.08cm}
       \item Evaluate impact velocity and angle.
       \item Estimate splashed mass fraction.
       \item Inject secondary-droplet parcels.
       \item Track new trajectories and impacts.
+      \item Normalize the secondary-droplet contribution and add it to the reimpingement location.
     \end{enumerate}
   \end{column}
 \end{columns}
@@ -723,10 +749,10 @@ parcel, tracked until domain exit or reimpingement.
 \begin{center}
 \begin{tikzpicture}
 \node[fill=champsBlue!7, rounded corners=4pt, inner xsep=0.4cm, inner ysep=0.05cm]{%
-$\begin{aligned}
-\beta_{\mathrm{reimp}}&=\frac{m_{\mathrm{sd}}(\mathbf{u}_{\mathrm{sd}}\cdot\mathbf{n})/A_s}{m_\infty U_\infty/A_\infty}\\[0.15cm]
-\beta_{\mathrm{final}}&=(1-f_m)\beta_0+\sum_{\mathrm{reimp}}\beta_{\mathrm{reimp}}
-\end{aligned}$};
+$\begin{gathered}
+\beta_{\mathrm{reimp}}=\frac{m_{\mathrm{reimp}}(\mathbf{u}_{\mathrm{reimp}}\cdot\mathbf{n})/A_s}{m_\infty U_\infty/A_\infty}\\[0.15cm]
+\beta_{\mathrm{final}}=(1-f_m)\beta_0+\sum_{\mathrm{reimp}}\beta_{\mathrm{reimp}}
+\end{gathered}$};
 \end{tikzpicture}
 \end{center}
 \vfill
@@ -755,8 +781,8 @@ $\begin{aligned}
     {\color{champsBlue}\bfseries\scriptsize CASE PARAMETERS}\par
     \vspace{0.12cm}
     {\centering\small\color{champsBlue}\bfseries
-    $\bm{M_\infty=#3}$ \quad \textbf{AoA} $\bm{=#4^\circ}$ \if\relax\detokenize{#5}\relax\else\quad $T_\infty=#5$ K\fi\\[0.1cm]
-    $\bm{Re=#6}$ \quad MVD $=#7\,\mu$m \quad $\bm{c_\mathrm{ref}=#8}$ m\par}
+    $\bm{M_\infty=#3}$ \quad $\bm{Re=#6}$ \quad \textbf{AoA} $\bm{=#4^\circ}$\if\relax\detokenize{#5}\relax\else \quad $T_\infty=#5$ K\fi\\[0.1cm]
+    MVD $=#7\,\mu$m \quad $\bm{c_\mathrm{ref}=#8}$ m\par}
   \end{column}
 \end{columns}
 \else
@@ -775,8 +801,8 @@ $\begin{aligned}
     {\color{champsBlue}\bfseries\scriptsize CASE PARAMETERS}\par
     \vspace{0.12cm}
     {\centering\small\color{champsBlue}\bfseries
-    $\bm{M_\infty=#3}$ \quad \textbf{AoA} $\bm{=#4^\circ}$\\[0.1cm]
-    $\bm{Re=#6}$ \quad MVD $=#7\,\mu$m \quad $\bm{c_\mathrm{ref}=#8}$ m\if\relax\detokenize{#5}\relax\else\quad $T_\infty=#5$ K\fi\par}
+    $\bm{M_\infty=#3}$ \quad $\bm{Re=#6}$ \quad \textbf{AoA} $\bm{=#4^\circ}$\if\relax\detokenize{#5}\relax\else \quad $T_\infty=#5$ K\fi\\[0.1cm]
+    MVD $=#7\,\mu$m \quad $\bm{c_\mathrm{ref}=#8}$ m\par}
   \end{column}
 \end{columns}
 \fi
@@ -795,8 +821,7 @@ $\begin{aligned}
   \vspace{0.3cm}
   {\color{champsBlue}\bfseries\scriptsize CASE PARAMETERS}\par\vspace{0.1cm}
   {\centering\small\color{champsBlue}\bfseries
-  $\bm{M_\infty=0.23}$ \quad \textbf{AoA} $\bm{=6^\circ}$\\[0.1cm]
-  $\bm{Re=5.0\times10^6}$\\[0.1cm]
+  $\bm{M_\infty=0.23}$ \quad $\bm{Re=5.0\times10^6}$ \quad \textbf{AoA} $\bm{=6^\circ}$\\[0.1cm]
   MVD $=92\,\mu$m \quad $\bm{c_\mathrm{ref}=0.956}$ m\par}}
 
 \begin{frame}{IPW1-112: Eulerian vs. Lagrangian Results}
@@ -833,7 +858,7 @@ Excellent Eulerian--Lagrangian agreement, but not yet with experiments.};
 \begin{tikzpicture}
 \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
       text width=0.92\textwidth, inner sep=3pt, align=center, font=\small] {%
-SLD corrections improve agreement.};
+\textbf{\color{champsBlue}SLD corrections improve agreement:} CHAMPS predictions show improved \mbox{agreement} with experimental data compared with published numerical results.};
 \end{tikzpicture}
 \end{center}
 \SlideRef{laurendeau2022summary,papadakis2007large}

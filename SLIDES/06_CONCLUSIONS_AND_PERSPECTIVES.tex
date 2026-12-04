@@ -40,8 +40,6 @@ Immersed Boundary Method}
 \vspace{0.10cm}
 
 \begin{itemize}
-    \item Integration of flow, droplet, thermodynamic,
-    and geometry-evolution models.
     \item Demonstrated feasibility of ice accretion
     without repeated body-fitted aerodynamic remeshing.
 \end{itemize}
@@ -59,80 +57,55 @@ complex 3D multilayer ice-accretion simulations.}};
 
 \end{frame}
 
-\begin{frame}{Current Limitations}
+\begin{frame}{Limitations and Future Directions}
 
-\vspace{0.15cm}
-
-{\color{champsBlue}\bfseries Physical Modeling}
-
-\vspace{0.10cm}
-\begin{itemize}
-    \item Improved roughness, ice-density, and near-wall
-    heat-transfer models are needed for more accurate
-    ice-shape predictions, especially for glaze cases.
-\end{itemize}
-
-\vspace{0.30cm}
-
-{\color{champsBlue}\bfseries Lagrangian Resource Requirements}
-
-\vspace{0.10cm}
-\begin{itemize}
-    \item Replication of aerodynamic mesh and flow data
-    increases per-node memory requirements and
-    limits applicability to very large meshes.
-\end{itemize}
-
-\vspace{0.30cm}
-
-{\color{champsBlue}\bfseries Immersed Boundary Method}
-
-\vspace{0.10cm}
-\begin{itemize}
-    \item The absence of adaptive mesh refinement
-    requires large predefined refined regions,
-    increasing computational cost, and near-wall
-    heat-transfer predictions require further improvement.
-\end{itemize}
-
-\end{frame}
-
-\begin{frame}{Future Perspectives}
-
-\vspace{0.15cm}
+\vspace{-0.05cm}
 
 {\color{champsBlue}\bfseries Physical Modeling}
 
-\vspace{0.10cm}
-\begin{itemize}
-    \item Develop variable roughness and ice-density models, with improved heat-transfer predictions.
+\vspace{0.03cm}
+\begin{itemize}\small
+    \item Ice-shape accuracy remains sensitive to roughness,
+    ice density, and heat-transfer modeling.\\
+    \textbf{\color{champsBlue}Future work:} Develop variable roughness and
+    density models, and improve HTC predictions.
 \end{itemize}
 
-\vspace{0.25cm}
+\vspace{0.10cm}
 
 {\color{champsBlue}\bfseries Lagrangian Droplet Tracking}
 
-\vspace{0.10cm}
-\begin{itemize}
-    \item Explore GPU acceleration with improved data locality and workload balancing.
+\vspace{0.03cm}
+\begin{itemize}\small
+    \item Replication of aerodynamic data increases memory
+    requirements on large meshes.\\
+    \textbf{\color{champsBlue}Future work:} Improve data locality, reduce
+    memory duplication, and explore GPU acceleration.
 \end{itemize}
 
-\vspace{0.25cm}
+\vspace{0.10cm}
 
 {\color{champsBlue}\bfseries Level-Set Geometry Evolution}
 
-\vspace{0.10cm}
-\begin{itemize}
-    \item Accelerate surface extraction, improve mesh quality, and investigate local mass conservation.
+\vspace{0.03cm}
+\begin{itemize}\small
+    \item Surface extraction remains computationally
+    expensive, while ice-volume conservation is monitored globally.\\
+    \textbf{\color{champsBlue}Future work:} Accelerate MMG extraction,
+    improve mesh quality, and investigate local mass conservation.
 \end{itemize}
 
-\vspace{0.25cm}
+\vspace{0.10cm}
 
 {\color{champsBlue}\bfseries Immersed Boundary Method}
 
-\vspace{0.10cm}
-\begin{itemize}
-    \item Incorporate adaptive mesh refinement and improve near-wall heat-transfer treatment.
+\vspace{0.03cm}
+\begin{itemize}\small
+    \item The absence of adaptive refinement increases
+    computational cost, while near-wall HTC discrepancies
+    affect glaze predictions.\\
+    \textbf{\color{champsBlue}Future work:} Introduce adaptive mesh refinement
+    and improve near-wall heat-transfer treatment.
 \end{itemize}
 
 \end{frame}

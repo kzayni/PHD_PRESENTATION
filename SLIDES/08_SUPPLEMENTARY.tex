@@ -1,0 +1,1178 @@
+\appendix
+\section{Supplementary}
+
+\begin{frame}{Aircraft Icing: Context and Motivation}
+
+\vspace{0.15cm}
+
+\begin{columns}[T,onlytextwidth]
+\hspace*{\fill}%
+% LEFT COLUMN
+\begin{column}{0.41\textwidth}
+\justifying
+
+\vspace{0.3cm}
+
+{\small Aircraft manufacturers strive to develop
+\textbf{\color{champsBlue}lighter and more
+efficient aircraft}, while ensuring
+\textbf{\color{champsBlue}safe operation} under a wide range
+of atmospheric conditions.}
+
+\vspace{0.2cm}
+
+{\small Among these challenges,
+\textbf{\color{champsBlue}in-flight icing}\\
+remains a major concern.}
+
+\end{column}
+\hspace{0.5cm}%
+% RIGHT COLUMN
+\begin{column}{5.5cm}
+
+\begin{tikzpicture}
+  \begin{scope}
+    \clip[rounded corners=5pt]
+        (0,0) rectangle (5.5,2.75);
+
+    \node[inner sep=0pt] at (2.25,1.375) {
+        \includegraphics[
+            width=6.8cm
+        ]{FIGURES/SECTION_TRANSITION/ICE_WING.jpg}
+    };
+  \end{scope}
+    \node[anchor=north,inner sep=0pt,font=\scriptsize,text=gray]
+        at (2.75,-0.15) {Ice accretion on an aircraft wing*.};
+\end{tikzpicture}
+
+\end{column}
+\hspace*{\fill}%
+
+\end{columns}
+
+\vspace{0.15cm}
+
+% BOTTOM PHYSICAL PROCESS
+\begin{center}
+\vspace{-0.2cm}
+\begin{tikzpicture}
+
+\node[
+    fill=champsBlue!7,
+    rounded corners=4pt,
+    text width=0.9\textwidth+0.4cm,
+    inner xsep=0.05cm, inner ysep=0.25cm,
+    align=center
+] {
+    \textbf{\color{champsBlue}
+    Supercooled droplets}
+    impinge, freeze, and accumulate on aircraft surfaces,\\
+    altering their geometry and aerodynamic behavior.
+};
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{-0.1cm}
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.48\textwidth}
+\centering
+{\color{champsBlue}\bfseries
+Aerodynamic Performance Loss}
+
+\vspace{0.08cm}
+{\small Increased drag, reduced lift,\\
+and degraded handling qualities}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\centering
+{\color{champsBlue}\bfseries
+Flight Safety Risks}
+
+\vspace{0.08cm}
+{\small\centering Potential loss of control\\
+and catastrophic accidents\par}
+\end{column}
+
+\end{columns}
+
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,font=\tiny,text=gray]
+      at ([xshift=0.1cm,yshift=0.27cm]current page.south west)
+      {*Image from Flight Society Foundation\quad\cite{CAO2018353,lynch2001effects,cao2015aircraft}};
+\end{tikzpicture}
+
+\end{frame}
+
+\begin{frame}{Ice Accretion: Key Terminology}
+
+\vspace{0.15cm}
+
+{\small Ice morphology depends on atmospheric and
+aerodynamic conditions and the local freezing process.\par}
+
+\vspace{0.05cm}
+
+\begin{columns}[T,onlytextwidth]
+
+% RIME ICE
+\begin{column}{0.315\textwidth}
+\centering
+{\color{champsBlue}\bfseries\large Rime Ice}
+
+\vspace{0.02cm}
+
+\includegraphics[width=\linewidth,height=3.3cm,keepaspectratio]{FIGURES/INTRODUCTION/CRM_RIME.JPG}
+
+\vspace{0.02cm}
+
+{\footnotesize
+Rapid freezing upon impact, producing
+streamlined, opaque ice deposits.\par}
+\end{column}
+
+% MIXED ICE
+\begin{column}{0.315\textwidth}
+\centering
+{\color{champsBlue}\bfseries\large Mixed Ice}
+
+\vspace{0.02cm}
+
+\includegraphics[width=\linewidth,height=3.3cm,keepaspectratio]{FIGURES/INTRODUCTION/CRM_MIXED.JPG}
+
+\vspace{0.02cm}
+
+{\footnotesize
+Combination of rime- and glaze-like
+ice characteristics.\par}
+\end{column}
+
+% GLAZE ICE
+\begin{column}{0.315\textwidth}
+\centering
+{\color{champsBlue}\bfseries\large Glaze Ice}
+
+\vspace{0.02cm}
+
+\includegraphics[width=\linewidth,height=3.3cm,keepaspectratio]{FIGURES/INTRODUCTION/CRM_GLAZE.JPG}
+
+\vspace{0.02cm}
+
+{\footnotesize
+Partial freezing with liquid-water runback,
+often resulting in complex horn-like shapes.\par}
+\end{column}
+
+\end{columns}
+
+\vspace{0.15cm}
+\noindent\begin{tikzpicture}
+\useasboundingbox (0,-0.12) rectangle (\textwidth,0.12);
+\shade[left color=blue!70!black, right color=red!80!black]
+  (0.16\textwidth,-0.6pt) rectangle (0.83\textwidth,0.6pt);
+\fill[red!80!black] (0.83\textwidth,-3pt) -- (0.845\textwidth,0) -- (0.83\textwidth,3pt) -- cycle;
+\node[fill=white, inner xsep=4pt, inner ysep=1pt, font=\scriptsize\bfseries, text=champsBlue]
+  at (0.5\textwidth,0) {Increasing Ambient Temperature};
+\node[anchor=east, font=\scriptsize\bfseries, text=blue!70!black]
+  at (0.155\textwidth,0) {$T_\infty \approx -20\,^\circ\mathrm{C}$};
+\node[anchor=west, font=\scriptsize\bfseries, text=red!80!black]
+  at (0.85\textwidth,0) {$T_\infty \approx -5\,^\circ\mathrm{C}$};
+\end{tikzpicture}\par
+\vspace{0.08cm}
+
+\justifying{\color{champsBlue}\bfseries
+Supercooled Large Droplets (SLD):}
+{\small
+Large droplets that may splash, rebound,
+and reimpinge downstream. SLD-related accidents motivated their inclusion
+in aircraft certification requirements (Appendix O).\par}
+
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,font=\tiny,text=gray]
+      at ([xshift=0.1cm,yshift=0.27cm]current page.south west)
+      {Images from 2nd Ice Prediction Workshop~\cite{laurendeau2024summary}\quad\cite{FAAAppendixO}};
+\end{tikzpicture}
+
+\end{frame}
+
+
+
+\begin{frame}{Air--Droplet Coupling and Droplet Inertia}
+
+\vspace{0.05cm}
+
+\begin{columns}[T,onlytextwidth]
+
+% LEFT COLUMN
+\begin{column}{0.48\textwidth}
+
+{\color{champsBlue}\bfseries
+One-Way Coupling}
+
+\vspace{0.22cm}
+
+Typical icing conditions:
+
+\[
+\mathrm{LWC} \approx 1\ \mathrm{g/m^3},
+\qquad
+\frac{\mathrm{LWC}}{\rho_w}
+\approx 10^{-6}
+\]
+
+\vspace{0.12cm}
+
+{\small
+The low liquid-water concentration
+allows us to neglect droplet feedback
+on the airflow.
+}
+
+\vspace{0.15cm}
+
+\begin{center}
+\begin{tikzpicture}[
+    every node/.style={font=\small}
+]
+
+\node[
+    draw=champsBlue,
+    fill=champsBlue!7,
+    rounded corners=3pt,
+    minimum width=2.4cm,
+    minimum height=0.55cm
+] (air) at (0,0) {Airflow};
+
+\node[
+    draw=champsBlue,
+    fill=champsBlue!7,
+    rounded corners=3pt,
+    minimum width=2.4cm,
+    minimum height=0.55cm
+] (drop) at (0,-0.95) {Droplets};
+
+\draw[
+    ->,
+    >=stealth,
+    champsBlue,
+    very thick
+] (air) -- (drop);
+
+\node[
+    right,
+    font=\scriptsize,
+    text=gray
+] at (0.1,-0.475) {No feedback};
+
+\end{tikzpicture}
+\end{center}
+
+\end{column}
+
+% RIGHT COLUMN
+\begin{column}{0.48\textwidth}
+{%
+
+{\color{champsBlue}\bfseries
+Droplet Inertia: Stokes Number}
+
+\vspace{0.22cm}
+
+\[
+St = \frac{\tau_d}{\tau_f}
+= \frac{\rho_d D^2 U_\infty}
+{18\mu_a c_{\mathrm{ref}}}
+\]
+
+\vspace{0.25cm}
+
+{\color{champsBlue}\bfseries
+$St \ll 1$}
+
+{\small
+Droplets rapidly adapt to changes in
+the airflow and closely follow streamlines.
+}
+
+\vspace{0.28cm}
+
+{\color{champsBlue}\bfseries
+$St \gg 1$}
+
+{\small
+Droplet inertia becomes dominant,
+leading to greater deviations
+from airflow streamlines.
+}
+}
+
+\end{column}
+
+\end{columns}
+
+\vfill
+
+{%
+\begin{center}
+\begin{tikzpicture}
+\node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
+      text width=0.90\textwidth, inner sep=3pt, align=center, font=\small] {%
+\textbf{\color{champsBlue}The aerodynamic solution drives
+droplet transport, while droplet inertia
+governs their response to the flow.}};
+\end{tikzpicture}
+\end{center}
+}
+
+\SlideRef{clift2005bubbles}
+\end{frame}
+
+\begin{frame}{Adaptive Seeding: Convergence-Driven Refinement}
+\LDIhead{Global Convergence}\par
+\vspace{0.15cm}
+\begin{itemize}\setlength\itemsep{0.12cm}
+  \item Generate and track a coarse initial cloud.
+  \item Refine only seeding cells linked to surface impacts.
+  \item Monitor change in \textbf{integrated collection efficiency} between refinement passes.
+  \item Stop once the prescribed global tolerance is reached.
+\end{itemize}
+\vspace{0.25cm}
+\textbf{Stopping criterion} (successive passes $k-1$, $k$):\par
+\vspace{0.25cm}
+{\centering
+  $\displaystyle\left|\int_S \beta^{(k)}\,dS-\int_S \beta^{(k-1)}\,dS\right| < {\color{green!50!black}10^{-5}}$\par}
+\vspace{0.3cm}
+{\color{champsBlue}Previously computed trajectories are cached and reused.}
+\SlideRef{ZAYNI2026112019}
+\end{frame}
+
+\begin{frame}[t]{Local Streamtubes: Primary and Auxiliary Droplets}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{FIGURES/LAGRANGIAN/FlowTube.png}\par
+{\scriptsize\color{champsBlue}\bfseries Conventional streamtube}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{FIGURES/LAGRANGIAN/ExtremeCase.png}\par
+{\scriptsize\color{champsBlue}\bfseries Ill-defined streamtube}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{FIGURES/LAGRANGIAN/LocalFlowTube.png}\par
+{\scriptsize\color{champsBlue}\bfseries Local streamtube with auxiliary droplets}
+\end{minipage}\par
+\vspace{0.15cm}
+\begin{itemize}\small\setlength{\itemsep}{2pt}
+  \item Neighboring seeding droplets may impact \textbf{\color{champsBlue}different components} $\Rightarrow$ ill-defined streamtube.
+  \item \textbf{\color{champsBlue}Primary droplets} (blue) come from the adaptive seeding grid; 2 (2D) or 3--4 (3D) \textbf{\color{champsBlue}auxiliary droplets} (red) are released at $dy\approx\mathcal{O}(10^{-8}c_\mathrm{ref})$.
+  \item $\beta = A_\infty/A_s$ from the local streamtube; auxiliary droplets are then discarded.
+\end{itemize}
+\SlideRef{xie2020robust}
+\end{frame}
+
+\begin{frame}{SLD Modeling: Wright vs. ONERA}
+
+\vspace{-0.1cm}
+
+{\small
+Semi-empirical models predict the mass-loss fraction
+resulting from droplet splashing upon impact.
+}
+
+\vspace{0.1cm}
+
+\begin{columns}[T,onlytextwidth]
+
+% WRIGHT
+\begin{column}{0.48\textwidth}
+
+{\color{champsBlue}\bfseries
+LEWICE -- Wright et al.}
+
+\vspace{0.08cm}
+
+{\centering\small$\displaystyle\boxed{f_m = 0.7(1-\sin\theta_0)\left[1-e^{-0.0092(K_M-200)}\right]}$\par}
+
+\vspace{0.2cm}
+
+\begin{itemize}\small
+    \item Limited mass loss near stagnation.
+    \item Strong dependence on impact angle.
+\end{itemize}
+
+\end{column}
+
+% ONERA / TRONTIN
+\begin{column}{0.48\textwidth}
+
+{\color{champsBlue}\bfseries
+ONERA -- Trontin et al.}
+
+\vspace{0.08cm}
+
+{\centering\small$\displaystyle\boxed{f_m =
+1-
+g\left(\frac{\theta}{\theta_c}\right)
+f\left(\frac{K_c-K_0}{K_0}\right)}$\par}
+
+\vspace{0.2cm}
+
+\begin{itemize}\small
+    \item Mass loss possible near stagnation.
+    \item Separate impact-energy and angle dependencies.
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.15cm}
+
+{%
+\hrule
+
+\vspace{0.25cm}
+
+{\color{champsBlue}\bfseries
+Wright: Secondary-Droplet Reinjection}
+
+\vspace{0.04cm}
+{\centering\small
+$u_{n,\mathrm{post}}=u_{n,\mathrm{imp}}\left(1.075-0.0025\,\alpha_{\mathrm{imp}}\right),\qquad
+u_{t,\mathrm{post}}=u_{t,\mathrm{imp}}\left(0.300-0.0020\,\alpha_{\mathrm{imp}}\right),$\\[0.08cm]
+$D_{\mathrm{new}}=D\,e^{-0.0281K_M}$\par}
+
+\vspace{0.04cm}
+
+\vfill
+
+\LDIbottom{The ejected mass is represented by a secondary-droplet parcel, tracked until domain exit or reimpingement.}
+}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,font=\tiny,text=gray,inner sep=0pt]
+      at ([xshift=0.1cm,yshift=0.27cm]current page.south west)
+      {\cite{wright2004semi,trontin2016revisited}};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[t]{SLD: Secondary-Droplet Reimpingement}
+\vspace{0.04cm}
+\begin{columns}[c,onlytextwidth]
+  \begin{column}{0.57\textwidth}
+    \centering
+    \includegraphics[width=0.99\linewidth,height=3.60cm,keepaspectratio]{FIGURES/LAGRANGIAN/dropletSplashing.png}\par
+    \vspace{0.07cm}
+    {\small Secondary parcels are launched from a splash event and tracked toward possible downstream impacts.\par}
+  \end{column}
+  \begin{column}{0.40\textwidth}
+    \LDIhead{Wright-Type Splashing Model}\par
+    \vspace{0.12cm}
+    \setbeamertemplate{enumerate item}{{\color{champsBlue}\bfseries\itshape 0\insertenumlabel}}
+    \begin{enumerate}\setlength\itemsep{0.08cm}
+      \item Evaluate impact velocity and angle.
+      \item Estimate splashed mass fraction.
+      \item Inject secondary-droplet parcels.
+      \item Track new trajectories and impacts.
+      \item Normalize the secondary-droplet contribution and add it to the reimpingement location.
+    \end{enumerate}
+  \end{column}
+\end{columns}
+\vfill
+\begin{center}
+\begin{tikzpicture}
+\node[fill=champsBlue!7, rounded corners=4pt, inner xsep=0.4cm, inner ysep=0.05cm]{%
+$\begin{gathered}
+\beta_{\mathrm{reimp}}=\frac{m_{\mathrm{reimp}}(\mathbf{u}_{\mathrm{reimp}}\cdot\mathbf{n})/A_s}{m_\infty U_\infty/A_\infty}\\[0.15cm]
+\beta_{\mathrm{final}}=(1-f_m)\beta_0+\sum_{\mathrm{reimp}}\beta_{\mathrm{reimp}}
+\end{gathered}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\SlideRef{wright2004semi,trontin2016revisited}
+\end{frame}
+
+\begin{frame}{Immersed-Boundary Methods: Main Approaches}
+
+\vspace{0.08cm}
+
+\noindent\resizebox{\textwidth}{!}{Immersed-boundary methods represent solid geometries
+without requiring a body-fitted computational mesh.}
+
+\vspace{0.12cm}
+
+\begin{columns}[T,onlytextwidth]
+\hspace*{\fill}
+
+% PENALIZATION
+\begin{column}{0.40\textwidth}
+\centering
+{\color{champsBlue}\bfseries Penalization Method}
+
+\vspace{0.15cm}
+
+\parbox[c][3.3cm][c]{\linewidth}{\centering
+\includegraphics[width=\linewidth,height=3.2cm,keepaspectratio]{FIGURES/IBM/mask_squared.eps}
+}
+
+\vspace{0.15cm}
+
+\parbox{\linewidth}{\small\centering
+Introduces source terms to enforce
+boundary behavior within the solid region.
+}
+\end{column}
+
+% GHOST-CELL
+\begin{column}{0.40\textwidth}
+\centering
+{\color{champsBlue}\bfseries Ghost-Cell Method}
+
+\vspace{0.15cm}
+
+\parbox[c][3.3cm][c]{\linewidth}{\centering
+\includegraphics[width=\linewidth,height=3.2cm,keepaspectratio]{FIGURES/IBM/SIMPLIFIED_GC.eps}
+}
+
+\vspace{0.15cm}
+
+\parbox{\linewidth}{\small\centering
+Reconstructs ghost-cell states
+to impose immersed-wall boundary conditions.
+}
+\end{column}
+\hspace*{\fill}
+
+\end{columns}
+
+\vfill
+
+\begin{center}
+\begin{tikzpicture}
+\node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
+      text width=0.98\textwidth, inner sep=3pt, align=center, font=\small] {%
+\textbf{\color{champsBlue}Existing CHAMPS capability:}
+Ghost-cell immersed-boundary RANS solver.\\[3pt]
+\textbf{\color{champsBlue}How can droplet impingement (Eulerian and Lagrangian) and ice-geometry evolution\\
+be handled within an immersed-boundary framework?}};
+\end{tikzpicture}
+\end{center}
+
+\SlideRef{peskin1972flow,mittal2005immersed,fadlun2000combined,tseng2003ghost,angot1999penalization}
+\end{frame}
+
+\begin{frame}[t]{Eulerian Droplets: Penalization Strategy}
+\vspace{-0.15cm}
+\small Established penalization strategy integrated into the CHAMPS Eulerian droplet solver.
+\par\vspace{0.1cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.32\textwidth}
+  \centering\includegraphics[width=\linewidth,height=1.0cm,keepaspectratio]{FIGURES/IBM/mask}\par
+  \vspace{0.02cm}
+  {\small\color{champsBlue}\bfseries Solid mask $\chi$}\par
+  \end{column}
+  \begin{column}{0.32\textwidth}
+  \centering\includegraphics[width=\linewidth,height=1.0cm,keepaspectratio]{FIGURES/IBM/maskChiD}\par
+  \vspace{0.02cm}
+  {\small\color{champsBlue}\bfseries Direction mask $\chi_d$}\par
+  \end{column}
+  \begin{column}{0.32\textwidth}
+  \centering\includegraphics[width=\linewidth,height=1.0cm,keepaspectratio]{FIGURES/IBM/maskChiChiD}\par
+  \vspace{0.02cm}
+  {\small\color{champsBlue}\bfseries Active mask $\chi\chi_d$}\par
+  \end{column}
+\end{columns}
+\par\vspace*{0.3cm}\mbox{}\par\vspace*{-0.3cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.63\textwidth}
+{\color{champsBlue}\bfseries Penalized Eulerian Droplet Equations}\par
+\vspace{-0.12cm}
+{\scriptsize
+\begin{align*}
+\frac{\partial \alpha}{\partial t}
++\nabla\cdot(\alpha\mathbf{u}_d)
+&=
+\textcolor{red!80!black}{-}\textcolor{red!80!black}{\underbrace{\frac{\chi\chi_d}{\eta}\alpha}_{\text{Penalization}}}
+\\[0.04cm]
+\frac{\partial(\alpha\mathbf{u}_d)}{\partial t}
++\nabla\cdot(\alpha\mathbf{u}_d\otimes\mathbf{u}_d)
+&=
+\textcolor{red!80!black}{(1-\chi)}\left[
+\frac{C_DRe_D}{24St}\alpha(\mathbf{u}_a-\mathbf{u}_d)
++\alpha\left(1-\frac{\rho_a}{\rho_d}\right)
+\frac{\mathbf{g}}{Fr^2}
+\right]
+\\
+&\quad\textcolor{red!80!black}{-}
+\textcolor{red!80!black}{\underbrace{\frac{\chi\chi_d}{\eta}\alpha\mathbf{u}_d}_{\text{Penalization}}}
+\end{align*}}
+\end{column}
+\hfill
+\begin{column}{0.34\textwidth}
+{\color{champsBlue}\bfseries Direction Mask}\par
+\vspace{0.04cm}
+{\centering\scriptsize$\chi_d=\begin{cases}1, & \mathbf{u}_d\cdot\mathbf{n}_{\phi}\leq 0,\\ 0, & \mathbf{u}_d\cdot\mathbf{n}_{\phi}>0.\end{cases}$\par}
+\vspace{0.1cm}
+{\color{champsBlue}\bfseries Main Benefits}\par
+\vspace{0.02cm}
+\begin{itemize}\footnotesize\setlength{\itemsep}{1pt}
+  \item Limited solver modifications.
+  \item Body-fitted-like impingement predictions.
+  \item Second-order spatial convergence recovered in verification.
+\end{itemize}
+\end{column}
+\end{columns}
+\vfill
+\begin{center}
+\begin{tikzpicture}
+\node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
+      text width=\textwidth-0.2cm, inner sep=3pt, align=center, font=\small] {%
+\textbf{\color{champsBlue}Penalization acts only in the incoming-droplet region inside the immersed body.}};
+\end{tikzpicture}
+\end{center}
+\SlideRef{angot1999penalization,lavoieDroplets}
+\end{frame}
+
+\begin{frame}[t]{IBM Impingement Results: NACA 23012 (SLD) -- Eulerian}
+\vspace{-0.3cm}
+\begin{center}
+\resizebox{0.98\textwidth}{!}{{\footnotesize\color{champsBlue}\bfseries NACA 23012 \quad
+$\bm{M_\infty=0.232}$
+\quad $\bm{Re=4.57\times10^6}$
+\quad \textbf{AoA} $\bm{=2.5^\circ}$
+\quad $\bm{c_\mathrm{ref}=0.9144}$ m
+\quad LWC $=0.5$ g/m$^3$
+\quad MVD$^*$ $=111\,\mu$m}}
+\end{center}
+\vspace{0.06cm}
+{\centering\includegraphics[width=\linewidth,height=5.55cm,keepaspectratio]{FIGURES/IBM/CASE_SLD_EULERIAN_BETA}\par}
+\vspace{-0.15cm}
+\begin{center}
+\begin{tikzpicture}
+\node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
+      text width=0.92\textwidth, inner sep=3pt, align=center, font=\small] {%
+\textbf{\color{champsBlue}BF and IBM agree closely} for the Eulerian formulation;
+SLD splashing corrections improve experimental agreement.};
+\end{tikzpicture}
+\end{center}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,font=\tiny,text=gray,inner sep=0pt]
+      at ([xshift=0.1cm,yshift=0.27cm]current page.south west) {\cite{papadakism2004water}\qquad $^*$10-diameter droplet distribution.};
+\end{tikzpicture}
+\end{frame}
+
+\section{Lagrangian Results}
+
+\begin{frame}[t]{IPW1-112: Impact Zone and Droplet Distribution}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.40cm,keepaspectratio]{FIGURES/SUPP/CASE_112_IMPACT_ZONE}\par{\scriptsize\color{champsBlue}\bfseries Impact-zone treatment}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.40cm,keepaspectratio]{FIGURES/SUPP/CASE_112_MVD}\par{\scriptsize\color{champsBlue}\bfseries Droplet-size distribution vs.\ MVD}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Collection-efficiency results for Case IPW1-112: impact-zone treatment and droplet-size distribution.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{IPW1-122: Case Description}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.40cm,keepaspectratio]{FIGURES/SUPP/MDA_FLOW_FIELD}\par{\scriptsize\color{champsBlue}\bfseries Flow field}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.40cm,keepaspectratio]{FIGURES/SUPP/MDA_RECIRCULATION}\par{\scriptsize\color{champsBlue}\bfseries Recirculation regions}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Description of Case IPW1-122 (three-element airfoil).\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{IPW1-122: IPW1 Participants}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.40cm,keepaspectratio]{FIGURES/SUPP/CASE_122_MAIN_IPW1}\par{\scriptsize\color{champsBlue}\bfseries Main element}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.40cm,keepaspectratio]{FIGURES/SUPP/CASE_122_FLAP_IPW1}\par{\scriptsize\color{champsBlue}\bfseries Flap}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Aggregated impingement results of all IPW1 participants for Case IPW1-122.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{IPW1-122: Eulerian vs.\ Lagrangian}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.00cm,keepaspectratio]{FIGURES/SUPP/CASE_122_SLAT_DISTRIBUTION}\par{\scriptsize\color{champsBlue}\bfseries Slat}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.00cm,keepaspectratio]{FIGURES/SUPP/CASE_122_MAIN_DISTRIBUTION}\par{\scriptsize\color{champsBlue}\bfseries Main}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.00cm,keepaspectratio]{FIGURES/SUPP/CASE_122_FLAP_DISTRIBUTION}\par{\scriptsize\color{champsBlue}\bfseries Flap}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Eulerian and Lagrangian impingement predictions for Case IPW1-122.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{HLPW5-2.1: CRM Wing--Body Cut Locations}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.40cm,keepaspectratio]{FIGURES/SUPP/CUTS_WING}\par{\scriptsize\color{champsBlue}\bfseries Wing cuts}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.40cm,keepaspectratio]{FIGURES/SUPP/CUTS_FUSELAGE}\par{\scriptsize\color{champsBlue}\bfseries Fuselage cut}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Locations of the collection-efficiency cuts on the CRM wing and fuselage.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{HLPW5-2.1: Eulerian vs.\ Lagrangian}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=2.72cm,keepaspectratio]{FIGURES/SUPP/CASE_2p1_FUSELAGE_DISTRIBUTION}\par{\scriptsize\color{champsBlue}\bfseries Fuselage}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=2.72cm,keepaspectratio]{FIGURES/SUPP/CASE_2p1_WING_1_DISTRIBUTION}\par{\scriptsize\color{champsBlue}\bfseries Wing cut 1}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=2.72cm,keepaspectratio]{FIGURES/SUPP/CASE_2p1_WING_2_DISTRIBUTION}\par{\scriptsize\color{champsBlue}\bfseries Wing cut 2}
+\end{minipage}\par\vspace{0.08cm}
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=2.72cm,keepaspectratio]{FIGURES/SUPP/CASE_2p1_WING_3_DISTRIBUTION}\par{\scriptsize\color{champsBlue}\bfseries Wing cut 3}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=2.72cm,keepaspectratio]{FIGURES/SUPP/CASE_2p1_WING_4_DISTRIBUTION}\par{\scriptsize\color{champsBlue}\bfseries Wing cut 4}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=2.72cm,keepaspectratio]{FIGURES/SUPP/CASE_2p1_WING_5_DISTRIBUTION}\par{\scriptsize\color{champsBlue}\bfseries Wing cut 5}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Eulerian and Lagrangian collection-efficiency results for Case HLPW5-2.1 at the fuselage and five spanwise wing cuts.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{NACA 0012: Mesh Refinement Study}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=2.72cm,keepaspectratio]{FIGURES/SUPP/NACA0012_129}\par{\scriptsize\color{champsBlue}\bfseries 129}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=2.72cm,keepaspectratio]{FIGURES/SUPP/NACA0012_257}\par{\scriptsize\color{champsBlue}\bfseries 257}
+\end{minipage}\par\vspace{0.08cm}
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=2.72cm,keepaspectratio]{FIGURES/SUPP/NACA0012_513}\par{\scriptsize\color{champsBlue}\bfseries 513}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=2.72cm,keepaspectratio]{FIGURES/SUPP/NACA0012_1025}\par{\scriptsize\color{champsBlue}\bfseries 1025}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Mesh refinement effect on the Eulerian vs.\ Lagrangian collection efficiency.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{Lagrangian Integration: Temporal Convergence}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.970\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.40cm,keepaspectratio]{FIGURES/SUPP/LAGRANGIAN_TEMPORAL_ORDER}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Temporal convergence of the Lagrangian droplet trajectory integration (BDF2): observed order $\approx 2.0$.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\section{Level-Set Results}
+
+\begin{frame}[t]{IPW1 Case 241: Surface Quantities}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.80cm,keepaspectratio]{FIGURES/SUPP/CASE_IPW1_241_CP}\par{\scriptsize\color{champsBlue}\bfseries $C_p$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.80cm,keepaspectratio]{FIGURES/SUPP/CASE_IPW1_241_BETA}\par{\scriptsize\color{champsBlue}\bfseries $\beta$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.80cm,keepaspectratio]{FIGURES/SUPP/CASE_IPW1_241_HTC}\par{\scriptsize\color{champsBlue}\bfseries HTC}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Predicted aerodynamic and icing-related surface quantities for IPW1 Case 241 compared with the IPW1 participants.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{IPW1 Case 241: Ice Shape}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.970\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.60cm,keepaspectratio]{FIGURES/SUPP/CASE_IPW1_241_ICE_SHAPE}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Predicted ice shapes for IPW1 Case 241 with 1, 10 and 20 accretion layers, compared with experiment and the IPW1 participants.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{IPW1 Case 242: Surface Quantities}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.80cm,keepaspectratio]{FIGURES/SUPP/CASE_IPW1_242_CP}\par{\scriptsize\color{champsBlue}\bfseries $C_p$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.80cm,keepaspectratio]{FIGURES/SUPP/CASE_IPW1_242_BETA}\par{\scriptsize\color{champsBlue}\bfseries $\beta$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.80cm,keepaspectratio]{FIGURES/SUPP/CASE_IPW1_242_HTC}\par{\scriptsize\color{champsBlue}\bfseries HTC}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Predicted aerodynamic and icing-related surface quantities for IPW1 Case 242 compared with the IPW1 participants.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{IPW1 Case 242: Ice Shape}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.970\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.60cm,keepaspectratio]{FIGURES/SUPP/CASE_IPW1_242_ICE_SHAPE}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Predicted ice shapes for Case 242 with different roughness values. Increasing $k_s/c$ modifies the heat transfer and improves the predicted horn orientation.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{IPW1 Case 242: Sensitivity Study}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.235\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.00cm,keepaspectratio]{FIGURES/SUPP/Case242LayerConvergence}\par{\scriptsize\color{champsBlue}\bfseries Layer convergence}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.00cm,keepaspectratio]{FIGURES/SUPP/Case242HTCVariation}\par{\scriptsize\color{champsBlue}\bfseries HTC vs.\ $k_s$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.00cm,keepaspectratio]{FIGURES/SUPP/Case242RoughnessVariation}\par{\scriptsize\color{champsBlue}\bfseries Ice shape vs.\ $k_s$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.00cm,keepaspectratio]{FIGURES/SUPP/Case242HornAngles}\par{\scriptsize\color{champsBlue}\bfseries Horn angles}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Glaze predictions for Case 242: convergence with the number of layers, HTC variation and ice shape with roughness $k_s$, and horn-angle definition.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{IPW1 Case 361: Surface Quantities}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.80cm,keepaspectratio]{FIGURES/SUPP/CASE_IPW1_361_CP}\par{\scriptsize\color{champsBlue}\bfseries $C_p$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.80cm,keepaspectratio]{FIGURES/SUPP/CASE_IPW1_361_BETA}\par{\scriptsize\color{champsBlue}\bfseries $\beta$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.80cm,keepaspectratio]{FIGURES/SUPP/CASE_IPW1_361_HTC}\par{\scriptsize\color{champsBlue}\bfseries HTC}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Predicted aerodynamic and icing-related surface quantities for IPW1 Case 361 compared with the IPW1 participants.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{IPW1 Case 361: Ice Shape}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.20cm,keepaspectratio]{FIGURES/SUPP/CASE_IPW1_361_ICE_SHAPE}\par{\scriptsize\color{champsBlue}\bfseries 2D ice shapes (1, 2, 5 layers)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.20cm,keepaspectratio]{FIGURES/SUPP/CLIPPED_ICE_SHAPE_CASE_361}\par{\scriptsize\color{champsBlue}\bfseries 3D accreted geometry}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Predicted ice shapes for Case 361 with 1, 2 and 5 layers, compared with experiment and the IPW1 participants.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{IPW1 Case 362: 3D Ice Shape (10 Layers)}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.00cm,keepaspectratio]{FIGURES/SUPP/CLIPPED_ICE_SHAPE_CASE_362_1}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.00cm,keepaspectratio]{FIGURES/SUPP/CLIPPED_ICE_SHAPE_CASE_362_2}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.00cm,keepaspectratio]{FIGURES/SUPP/CLIPPED_ICE_SHAPE_CASE_362_3}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Predicted 3D ice shape for IPW1 Case 362 after 10 layers: spanwise scallop structures and the adapted surface mesh after level-set extraction.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{IPW1 Case 362: Slice vs.\ MCCS}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.970\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.60cm,keepaspectratio]{FIGURES/SUPP/CASE_IPW1_362_ICE_SHAPE_MCCS_vs_SLICE}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Ice shape from a single spanwise slice compared with the maximum combined cross-section (MCCS) of the 3D ice shape.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}{Preservation of the Signed-Distance Property}
+
+\footnotesize
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}%
+\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{1pt}%
+
+\begin{columns}[T,onlytextwidth]
+
+% LEFT COLUMN
+\begin{column}{0.49\textwidth}
+
+{\color{champsBlue}\bfseries
+Evolution of the Level-Set Gradient}
+
+\vspace{0.10cm}
+
+Starting from the level-set transport equation:
+
+\[
+\frac{\partial \phi}{\partial t}
++ \mathbf{V}\cdot\nabla\phi = 0
+\]
+
+Taking the spatial gradient:
+
+\[
+\frac{\partial \nabla\phi}{\partial t}
++ (\mathbf{V}\cdot\nabla)\nabla\phi
+= -(\nabla\mathbf{V})^T\nabla\phi
+\]
+
+Introducing the material derivative and the unit normal:
+
+\[
+\frac{D}{Dt}
+= \frac{\partial}{\partial t}
++ \mathbf{V}\cdot\nabla,
+\qquad
+\mathbf{n}=\frac{\nabla\phi}{|\nabla\phi|}
+\]
+
+The gradient magnitude evolves according to:
+
+\[
+\boxed{
+\frac{D|\nabla\phi|}{Dt}
+=
+-|\nabla\phi|\,
+\mathbf{n}^{T}
+\nabla\mathbf{V}
+\mathbf{n}
+}
+\]
+
+\end{column}
+
+% RIGHT COLUMN
+\begin{column}{0.47\textwidth}
+
+{\color{champsBlue}\bfseries
+Normal Velocity Extension}
+
+\vspace{0.10cm}
+
+Consider a velocity field directed along the
+level-set normals:
+
+\[
+\mathbf{V}=V_n\mathbf{n}
+\]
+
+The normal velocity gradient becomes:
+
+\[
+\mathbf{n}^{T}\nabla\mathbf{V}\mathbf{n}
+=\mathbf{n}\cdot\frac{\partial (V_n\mathbf{n})}{\partial n}
+=\frac{\partial V_n}{\partial n}
++V_n\underbrace{\mathbf{n}\cdot\frac{\partial\mathbf{n}}{\partial n}}_{=\,0}
+=\frac{\partial V_n}{\partial n}
+\]
+
+For a constant extension along the normals:
+
+\[
+\frac{\partial V_n}{\partial n}=0
+\quad\Longrightarrow\quad
+\boxed{\frac{D|\nabla\phi|}{Dt}=0}
+\]
+
+Therefore, if initially $|\nabla\phi_0|=1$, then $\boxed{|\nabla\phi|=1}$
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.1cm}
+
+\begin{center}
+\begin{tikzpicture}
+\node[
+    fill=champsBlue!7,
+    rounded corners=4pt,
+    text width=0.94\textwidth,
+    inner sep=0.12cm,
+    align=center
+] {
+    \textbf{\color{champsBlue}Present work:}
+    Constant velocity extension along the initial
+    level-set normals approximately preserves the
+    signed-distance property for limited interface
+    deformation.
+};
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+\begin{frame}[t]{Signed-Distance Property: Leading-Edge $|\nabla\phi|$}
+\vspace{0.05cm}
+\centering
+\vspace{0.2cm}
+\resizebox{\textwidth}{!}{%
+\includegraphics[height=5cm]{FIGURES/SUPP/LAYER001_GRADPHI_NORM_LE}%
+\hspace{2pt}%
+\includegraphics[height=5cm]{FIGURES/SUPP/LAYER002_GRADPHI_NORM_LE}%
+\hspace{2pt}%
+\includegraphics[height=5cm]{FIGURES/SUPP/LAYER003_GRADPHI_NORM_LE}%
+\hspace{2pt}%
+\includegraphics[height=5cm]{FIGURES/SUPP/LAYER004_GRADPHI_NORM_LE}%
+\hspace{2pt}%
+\includegraphics[height=5cm]{FIGURES/SUPP/LAYER005_GRADPHI_NORM_LE}%
+}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Level-set gradient magnitude $|\nabla\phi|$ near the leading edge after each accretion layer: $|\nabla\phi|\approx 1$ is maintained near the interface; some discrepancies are observed, but far from the interface position.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{Level-Set Advection: Convergence}
+\vspace{0.05cm}
+\centering
+\begin{tikzpicture}[baseline=(c.center)]
+\coordinate (c) at (0,0);
+\fill[champsBlue!12] (c) circle (0.85);
+\draw[gray, dashed, thick] (c) circle (0.45);
+\draw[champsBlue, very thick] (c) circle (0.85);
+\foreach \a in {0,45,...,315}
+  \draw[-{Stealth[length=4pt]}, red!70!black, thick] (\a:0.47) -- (\a:0.82);
+\node[font=\scriptsize] at (0,0) {$\phi<0$};
+\node[font=\scriptsize] at (1.35,0.75) {$\phi>0$};
+\node[font=\scriptsize, gray, align=center] at (-1.55,0.3) {$r_0$};
+\draw[gray, thin] (-1.4,0.3) -- (150:0.45);
+\node[font=\scriptsize, champsBlue] at (-1.55,-0.55) {$r(t)$};
+\draw[champsBlue, thin] (-1.35,-0.55) -- (215:0.85);
+\node[font=\scriptsize, red!70!black] at (1.45,-0.45) {$V_n\,\mathbf{n}$};
+\end{tikzpicture}
+\hspace{0.6cm}
+\begin{minipage}{0.45\textwidth}\footnotesize
+{\color{champsBlue}\bfseries Expanding circle:} constant normal velocity $V_n$\\[2pt]
+$\phi_0(\mathbf{x}) = |\mathbf{x}-\mathbf{x}_c| - r_0$\\[2pt]
+Exact solution: $\phi(\mathbf{x},t) = |\mathbf{x}-\mathbf{x}_c| - (r_0 + V_n t)$
+\end{minipage}
+\par\vspace{0.1cm}
+\begin{minipage}[t]{0.325\textwidth}\centering
+\includegraphics[width=\linewidth,height=3.10cm,keepaspectratio]{FIGURES/SUPP/LEVEL_SET_ALIGNED_SPATIAL_ORDER}\par{\scriptsize\color{champsBlue}\bfseries Spatial convergence: order $\approx 2.0$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.325\textwidth}\centering
+\includegraphics[width=\linewidth,height=3.10cm,keepaspectratio]{FIGURES/SUPP/LEVEL_SET_TEMPORAL_ORDER}\par{\scriptsize\color{champsBlue}\bfseries Temporal convergence: order $\approx 2.0$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.325\textwidth}\centering
+\includegraphics[width=\linewidth,height=3.10cm,keepaspectratio]{FIGURES/SUPP/LEVEL_SET_ALIGNED_AREA_ORDER}\par{\scriptsize\color{champsBlue}\bfseries Mass (area) convergence: order $\approx 2.2$}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Convergence of the level-set solver for the uniform translation of a circular level-set field.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\section{IBM Results}
+
+\begin{frame}[t]{Cylinder Impingement Verification}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=2.72cm,keepaspectratio]{FIGURES/SUPP/CASE_CYLINDER_EUL_BF_BETA}\par{\scriptsize\color{champsBlue}\bfseries Eulerian -- BF}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=2.72cm,keepaspectratio]{FIGURES/SUPP/CASE_CYLINDER_EUL_IBM_BETA}\par{\scriptsize\color{champsBlue}\bfseries Eulerian -- IBM}
+\end{minipage}\par\vspace{0.08cm}
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=2.72cm,keepaspectratio]{FIGURES/SUPP/CASE_CYLINDER_LAG_BF_BETA}\par{\scriptsize\color{champsBlue}\bfseries Lagrangian -- BF}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=2.72cm,keepaspectratio]{FIGURES/SUPP/CASE_CYLINDER_LAG_IBM_BETA}\par{\scriptsize\color{champsBlue}\bfseries Lagrangian -- IBM}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Collection efficiency on the cylinder with Eulerian and Lagrangian formulations on body-fitted and immersed-boundary meshes.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{Eulerian IBM: Spatial Convergence}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.970\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.40cm,keepaspectratio]{FIGURES/SUPP/EULERIAN_IBM_INTEGRAL_ORDER}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Spatial convergence of the integrated collection efficiency for the Eulerian IBM cylinder case: observed order $\approx 2.0$ on the finer meshes.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{Glaze (Case 04): Single-Layer Prediction}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.970\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.60cm,keepaspectratio]{FIGURES/SUPP/CASE_04_ICE_SHAPE_01_LAYER}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Predicted ice shapes for Case 04 with a single accretion layer, body-fitted vs.\ immersed boundary.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{RG15: Eulerian vs.\ Lagrangian IBM Impingement}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.970\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.60cm,keepaspectratio]{FIGURES/SUPP/RG15_DROP_COMP}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Collection efficiency predicted by the Eulerian and Lagrangian IBM formulations for the RG15 configuration.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{RG15: 3D Multilayer IBM Ice Accretion}
+\vspace{0.05cm}
+\centering
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.20cm,keepaspectratio]{FIGURES/SUPP/RG15_IBM_3D}\par{\scriptsize\color{champsBlue}\bfseries Ice layers}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.20cm,keepaspectratio]{FIGURES/SUPP/RG15_3D_clean_and_ice}\par{\scriptsize\color{champsBlue}\bfseries Clean wing and ice}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Predicted 3D ice accretion on the RG15 wing: layer-by-layer evolution and final iced geometry.\par}
+\vspace{0.1cm}
+\end{frame}

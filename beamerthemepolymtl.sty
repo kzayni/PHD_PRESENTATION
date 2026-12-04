@@ -109,7 +109,7 @@
   \begin{beamercolorbox}[wd=\paperwidth,leftskip=1em,sep=0.2em]{footerline}
     Dec 14, 2026\;--\; Polytechnique Montréal\;--\;\insertshorttitle\;--\;\insertshortauthor \hfill %
     \ifx\beamer@polymtl@numbering\beamer@polymtl@value@false\relax\else
-        \insertframenumber/\inserttotalframenumber\;\; %
+        \ifnum\insertframenumber>0 \insertframenumber/\inserttotalframenumber\fi\;\; %
     \fi
 %    \ifx\beamer@polymtl@url\beamer@polymtl@value@empty
 %        {\bfseries www.polymtl.ca}
@@ -130,8 +130,9 @@
 }
 
 % BACKGROUND IMAGE
+\newif\ifhidewatermark
 \setbeamertemplate{background}{
-  \ifnum\insertframenumber=1\else
+  \ifhidewatermark\else
   \parbox[r][\paperheight]{\paperwidth}{
     \vfill\hfill
     \raisebox{-0.068cm}{\includegraphics[width=80px]{img_theme/polymtl-watermark.pdf}}% sit flush on top of the grey footer bar

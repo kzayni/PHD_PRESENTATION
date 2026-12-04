@@ -106,28 +106,28 @@
 
 \LDIhead{Lagrangian-Based Approaches}
 
-\vspace{0.05cm}
+\vspace{0.02cm}
 
 {\small
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}p{0.36\textwidth}p{0.60\textwidth}@{}}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.63\textwidth}@{}}
   \textbf{Ozcer et al.}~\cite{Ozcer_2019} &
-  Surface-node displacement.\newline
-  Wrapping for optimal surface mesh quality (FENSAP-ICE). \\
+  Surface-node displacement with surface wrapping to improve mesh quality (FENSAP-ICE).\newline
+  Among the first deterministic approaches to reproduce scallop-like ice structures, previously associated with stochastic models. \\
 \end{tabular}
 }
 
-\vspace{0.08cm}
+\vspace{0.06cm}
 {\color{champsBlue!40}\hrule}
-\vspace{0.12cm}
+\vspace{0.06cm}
 
 \LDIhead{Level-Set-Based Approaches}
 
-\vspace{0.05cm}
+\vspace{0.02cm}
 
 {\small
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}p{0.36\textwidth}p{0.60\textwidth}@{}}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.63\textwidth}@{}}
   \textbf{Peña et al.}~\cite{PENA2016278} &
   2D/3D single-step level-set formulation. \\
 
@@ -139,18 +139,18 @@
 \end{tabular}
 }
 
-\vspace{0.08cm}
+\vspace{0.06cm}
 {\color{champsBlue!40}\hrule}
-\vspace{0.12cm}
+\vspace{0.06cm}
 
 \LDIhead{Hybrid Approaches}
 
-\vspace{0.05cm}
+\vspace{0.02cm}
 
 {\small
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}p{0.36\textwidth}p{0.60\textwidth}@{}}
-  \textbf{Donizetti et al.}~\cite{alessandroLevelSet} &
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.63\textwidth}@{}}
+  \textbf{Donizetti et al.}~\cite{alessandroLevelSet}\newline{\tiny\itshape\color{gray}(developed concurrently)} &
   Discrete level-set method converting a Lagrangian solution into an Eulerian field. \\
 \end{tabular}
 }
@@ -492,7 +492,7 @@ Typical reported times vary with mesh size and workstation; 3D level set and ext
 
   {\color{champsBlue}\bfseries Level-Set Evolution}\par
   \vspace{0.06cm}
-  \small Reconstructs a valid front close to the exact geometric offset (viscosity solution).
+  \small Reconstructs a valid front close to the exact geometric offset.
  \end{column}
 \end{columns}
 \vfill
@@ -519,20 +519,27 @@ LWC $=0.5$ g/m$^3$ \quad MVD$^*$ $=34.7\,\mu$m \quad Exposure time $=20$ min \qu
 \par}
 \vspace{0.10cm}
 \begin{columns}[c,onlytextwidth]
-  \begin{column}{0.42\textwidth}
+  \begin{column}{0.23\textwidth}
     \centering
-    \includegraphics[width=\linewidth,height=4.40cm,keepaspectratio]{FIGURES/LEVELSET/CLIPPED_ICE_SHAPE_CASE_362_3.png}\par
+    \includegraphics[width=\linewidth,height=4.60cm,keepaspectratio]{FIGURES/LEVELSET/EXP_ICE_SHAPE.png}\par
     \vspace{0.04cm}
-    {\scriptsize\color{gray}Scallops and adapted surface mesh.}
+    {\scriptsize\color{gray}Experimental ice shape.}
   \end{column}
   \hfill
-  \begin{column}{0.55\textwidth}
+  \begin{column}{0.29\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=4.60cm,keepaspectratio]{FIGURES/LEVELSET/CLIPPED_ICE_SHAPE_CASE_362_3_PHOTO_ASPECT.png}\par
+    \vspace{0.04cm}
+    {\scriptsize\color{gray}Predicted scallops.}
+  \end{column}
+  \hfill
+  \begin{column}{0.44\textwidth}
     \centering
     \movie[width=\linewidth,height=0.3948\linewidth,poster,showcontrols,loop,autostart]%
       {\includegraphics[width=\linewidth,height=0.3948\linewidth]{FIGURES/LEVELSET/CASE_362_ice_layers_poster.png}}%
       {FIGURES/LEVELSET/CASE_362_ice_layers.mp4}\par
     \vspace{0.04cm}
-    {\scriptsize\color{gray}Reconstructed three-dimensional ice geometry.}
+    {\scriptsize\color{gray}Reconstructed 3D ice geometry.}
   \end{column}
 \end{columns}
 \vfill
@@ -599,44 +606,44 @@ representation, accretion-layer count, and mesh resolution.}
 \vspace{0.15cm}
 
 \begin{columns}[c,onlytextwidth]
-\begin{column}{0.22\textwidth}
+\begin{column}{0.30\textwidth}
 \tikz\node[fill=champsBlue!7, rounded corners=4pt, text width=0.92\linewidth, inner sep=3pt, align=center, font=\scriptsize]
-  {{\color{champsBlue}\bfseries Baseline}\\[1pt] 5 layers $\cdot$ 2 mm mesh\\ 7 bins};
+  {{\color{champsBlue}\bfseries Baseline}\\[1pt] 5 layers $\cdot$ 2 mm mesh $\cdot$ 7 bins};
 \end{column}
-\begin{column}{0.76\textwidth}
+\begin{column}{0.68\textwidth}
 \centering
 \includegraphics[width=\linewidth,height=1.32cm,keepaspectratio]{FIGURES/LEVELSET/ICE_DIST_05LAYERS_2MM.png}
 \end{column}
 \end{columns}
 \vspace{0.08cm}
 \begin{columns}[c,onlytextwidth]
-\begin{column}{0.22\textwidth}
+\begin{column}{0.30\textwidth}
 \tikz\node[fill=champsBlue!7, rounded corners=4pt, text width=0.92\linewidth, inner sep=3pt, align=center, font=\scriptsize]
-  {{\color{champsBlue}\bfseries Distribution}\\[1pt] 5 layers $\cdot$ 2 mm mesh\\ 1 bin};
+  {{\color{champsBlue}\bfseries Distribution}\\[1pt] 5 layers $\cdot$ 2 mm mesh $\cdot$ 1 bin};
 \end{column}
-\begin{column}{0.76\textwidth}
+\begin{column}{0.68\textwidth}
 \centering
 \includegraphics[width=\linewidth,height=1.32cm,keepaspectratio]{FIGURES/LEVELSET/ICE_MVD_05LAYERS_2MM.png}
 \end{column}
 \end{columns}
 \vspace{0.08cm}
 \begin{columns}[c,onlytextwidth]
-\begin{column}{0.22\textwidth}
+\begin{column}{0.30\textwidth}
 \tikz\node[fill=champsBlue!7, rounded corners=4pt, text width=0.92\linewidth, inner sep=3pt, align=center, font=\scriptsize]
-  {{\color{champsBlue}\bfseries Layer Count}\\[1pt] 10 layers $\cdot$ 2 mm mesh\\ 7 bins};
+  {{\color{champsBlue}\bfseries Layer Count}\\[1pt] 10 layers $\cdot$ 2 mm mesh $\cdot$ 7 bins};
 \end{column}
-\begin{column}{0.76\textwidth}
+\begin{column}{0.68\textwidth}
 \centering
 \includegraphics[width=\linewidth,height=1.32cm,keepaspectratio]{FIGURES/LEVELSET/ICE_DIST_10LAYERS_2MM.png}
 \end{column}
 \end{columns}
 \vspace{0.08cm}
 \begin{columns}[c,onlytextwidth]
-\begin{column}{0.22\textwidth}
+\begin{column}{0.30\textwidth}
 \tikz\node[fill=champsBlue!7, rounded corners=4pt, text width=0.92\linewidth, inner sep=3pt, align=center, font=\scriptsize]
-  {{\color{champsBlue}\bfseries Mesh Resolution}\\[1pt] 10 layers $\cdot$ 4 mm mesh\\ 7 bins};
+  {{\color{champsBlue}\bfseries Mesh Resolution}\\[1pt] 10 layers $\cdot$ 4 mm mesh $\cdot$ 7 bins};
 \end{column}
-\begin{column}{0.76\textwidth}
+\begin{column}{0.68\textwidth}
 \centering
 \includegraphics[width=\linewidth,height=1.32cm,keepaspectratio]{FIGURES/LEVELSET/ICE_DIST_10LAYERS_4MM.png}
 \end{column}
@@ -648,7 +655,7 @@ representation, accretion-layer count, and mesh resolution.}
 \begin{tikzpicture}
 \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
       text width=\textwidth-0.2cm, inner sep=3pt, align=center, font=\small] {%
-\textbf{\color{champsBlue}Physical inputs and numerical resolution strongly
+\textbf{\color{champsBlue}Physical inputs and numerical resolution
 influence the predicted 3D ice morphology.}};
 \end{tikzpicture}
 \end{center}

@@ -32,11 +32,13 @@ Accounting for the cloud liquid water content
 
 \begin{column}{0.45\textwidth}
 \centering
-\includegraphics[
-    width=\linewidth,
-    height=0.50\textheight,
-    keepaspectratio
-]{FIGURES/LAGRANGIAN/DROP_STREAM_TUBE}
+\begin{tikzpicture}
+\node[anchor=south west,inner sep=0pt] (img) at (0,0) {\includegraphics[width=\linewidth,height=0.50\textheight,keepaspectratio]{FIGURES/LAGRANGIAN/DROP_STREAM_TUBE}};
+\begin{scope}[x={(img.south east)},y={(img.north west)}]
+  \node[font=\small\bfseries,text=champsBlue] at (0.26,-0.045) {$\bm{A_\infty}$};
+  \node[font=\small\bfseries,text=champsBlue] at (0.875,0.53) {$\bm{A_{\mathrm{imp}}}$};
+\end{scope}
+\end{tikzpicture}
 \end{column}
 \end{columns}
 
@@ -45,141 +47,12 @@ Accounting for the cloud liquid water content
 {\color{champsBlue}\bfseries Droplet-Size Distribution}\par
 \vspace{0.03cm}
 {\small
-Either a single \textbf{\color{champsBlue}Mean Volume Diameter (MVD)} or a \textbf{\color{champsBlue}distribution} of diameters simulated sequentially and weighted by their fraction of the total LWC.\par}
+Either a single \textbf{\color{champsBlue}Median Volumetric Diameter (MVD)} or a \textbf{\color{champsBlue}distribution} of diameters simulated sequentially and weighted by their fraction of the total LWC.\par}
 }
 
 \SlideRef{bourgault1999finite,bellosta2023lagrangian}
 \end{frame}
 
-\begin{frame}{Air--Droplet Coupling and Droplet Inertia}
-
-\vspace{0.05cm}
-
-\begin{columns}[T,onlytextwidth]
-
-% LEFT COLUMN
-\begin{column}{0.48\textwidth}
-
-{\color{champsBlue}\bfseries
-One-Way Coupling}
-
-\vspace{0.22cm}
-
-Typical icing conditions:
-
-\[
-\mathrm{LWC} \approx 1\ \mathrm{g/m^3},
-\qquad
-\frac{\mathrm{LWC}}{\rho_w}
-\approx 10^{-6}
-\]
-
-\vspace{0.12cm}
-
-{\small
-The low liquid-water concentration
-allows us to neglect droplet feedback
-on the airflow.
-}
-
-\vspace{0.15cm}
-
-\begin{center}
-\begin{tikzpicture}[
-    every node/.style={font=\small}
-]
-
-\node[
-    draw=champsBlue,
-    fill=champsBlue!7,
-    rounded corners=3pt,
-    minimum width=2.4cm,
-    minimum height=0.55cm
-] (air) at (0,0) {Airflow};
-
-\node[
-    draw=champsBlue,
-    fill=champsBlue!7,
-    rounded corners=3pt,
-    minimum width=2.4cm,
-    minimum height=0.55cm
-] (drop) at (0,-0.95) {Droplets};
-
-\draw[
-    ->,
-    >=stealth,
-    champsBlue,
-    very thick
-] (air) -- (drop);
-
-\node[
-    right,
-    font=\scriptsize,
-    text=gray
-] at (0.1,-0.475) {No feedback};
-
-\end{tikzpicture}
-\end{center}
-
-\end{column}
-
-% RIGHT COLUMN
-\begin{column}{0.48\textwidth}
-\onslide<2->{%
-
-{\color{champsBlue}\bfseries
-Droplet Inertia: Stokes Number}
-
-\vspace{0.22cm}
-
-\[
-St = \frac{\tau_d}{\tau_f}
-= \frac{\rho_d D^2 U_\infty}
-{18\mu_a c_{\mathrm{ref}}}
-\]
-
-\vspace{0.25cm}
-
-{\color{champsBlue}\bfseries
-$St \ll 1$}
-
-{\small
-Droplets rapidly adapt to changes in
-the airflow and closely follow streamlines.
-}
-
-\vspace{0.28cm}
-
-{\color{champsBlue}\bfseries
-$St \gg 1$}
-
-{\small
-Droplet inertia becomes dominant,
-leading to greater deviations
-from airflow streamlines.
-}
-}
-
-\end{column}
-
-\end{columns}
-
-\vfill
-
-\onslide<3->{%
-\begin{center}
-\begin{tikzpicture}
-\node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
-      text width=0.90\textwidth, inner sep=3pt, align=center, font=\small] {%
-\textbf{\color{champsBlue}The aerodynamic solution drives
-droplet transport, while droplet inertia
-governs their response to the flow.}};
-\end{tikzpicture}
-\end{center}
-}
-
-\SlideRef{clift2005bubbles}
-\end{frame}
 
 \begin{frame}{Droplet Impingement: Lagrangian vs. Eulerian}
 \vspace{-0.1cm}
@@ -274,7 +147,11 @@ where they contribute to surface impingement.
     \vspace{0.10cm}
     \includegraphics[width=0.97\linewidth]{FIGURES/LAGRANGIAN/seeding_grid_overview.png}\par
     \vspace{0.06cm}
-    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fbox{\includegraphics[height=1.55cm]{FIGURES/LAGRANGIAN/seeding_grid_zoom.png}}}\par
+    \begin{minipage}{0.97\linewidth}
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\raisebox{-0.5\height}{\fbox{\includegraphics[height=1.55cm]{FIGURES/LAGRANGIAN/seeding_grid_zoom.png}}}}\hfill
+    \begin{tabular}[c]{@{}c@{}}{\scriptsize\color{champsBlue}\bfseries Stop when ($k$: refinement pass)}\\[0.06cm]
+    {\scriptsize$\displaystyle\Bigl|\int_S \beta^{(k)}dS-\int_S \beta^{(k-1)}dS\Bigr| < {\color{green!50!black}10^{-5}}$}\end{tabular}
+    \end{minipage}\par
     \vspace{0.02cm}
     {\small Refine seeding cells associated with impacting trajectories; reuse previously computed droplets.\par}
   \end{column}
@@ -291,28 +168,10 @@ where they contribute to surface impingement.
 \end{columns}
 \vfill
 \onslide<3->{\LDIbottom{\textbf{\color{champsBlue}Goal:} converged collection efficiency with far fewer unnecessary trajectories.\\[2pt]\textbf{\color{champsBlue}Example:} from 10k to 262k seeding nodes (vs.\ 2.5M uniform): \textcolor{green!50!black}{\textbf{$\approx$90\% fewer droplets}}}}
+\vspace{-0.25cm}
 \SlideRef{ZAYNI2026112019}
 \end{frame}
 
-% 2 / 8 --------------------------------------------------------------
-\begin{frame}{Adaptive Seeding: Convergence-Driven Refinement}
-\LDIhead{Global Convergence}\par
-\vspace{0.15cm}
-\begin{itemize}\setlength\itemsep{0.12cm}
-  \item Generate and track a coarse initial cloud.
-  \item Refine only seeding cells linked to surface impacts.
-  \item Monitor change in \textbf{integrated collection efficiency} between refinement passes.
-  \item Stop once the prescribed global tolerance is reached.
-\end{itemize}
-\vspace{0.25cm}
-\textbf{Stopping criterion} (successive passes $k-1$, $k$):\par
-\vspace{0.25cm}
-{\centering
-  $\displaystyle\left|\int_S \beta^{(k)}\,dS-\int_S \beta^{(k-1)}\,dS\right| < {\color{green!50!black}10^{-5}}$\par}
-\vspace{0.3cm}
-{\color{champsBlue}Previously computed trajectories are cached and reused.}
-\SlideRef{ZAYNI2026112019}
-\end{frame}
 
 % 3 / 8 --------------------------------------------------------------
 \begin{frame}[t]{Face-to-Face Lagrangian Tracking}
@@ -573,7 +432,7 @@ to minimize inter-node communication.
 {\scriptsize
 \textbf{Benchmark:} IPW2 Case 1.3
 \quad $\vert$ \quad
-12.8 million droplets
+12.8 million seeding droplets
 \quad $\vert$ \quad
 384--3072 cores (2--16 nodes)
 \quad $\vert$ \quad
@@ -614,11 +473,11 @@ Good strong-scaling performance on distributed-memory HPC systems.};
     \centering
     \LDIhead{At Impact: Splashing}\par
     \vspace{0.08cm}
-    \includegraphics[width=\linewidth,height=4.55cm,keepaspectratio]{FIGURES/LAGRANGIAN/DROPLET_SPLASHING.png}\par
+    \parbox[c][4.0cm][c]{\linewidth}{\centering\includegraphics[width=0.36\linewidth,height=3.9cm,keepaspectratio]{FIGURES/LAGRANGIAN/DROPLET_SPLASHING.png}\hfill\includegraphics[width=0.62\linewidth,height=3.9cm,keepaspectratio]{FIGURES/LAGRANGIAN/dropletSplashing.png}}\par
     \vspace{0.08cm}
-    {\small\textbf{\color{champsBlue}First-order effect:} a semi-empirical impact model predicts how much water is retained.\par}
+    {\small\textbf{\color{champsBlue}First-order effect:} a semi-empirical impact model predicts how much water is retained; ejected mass may reimpinge downstream.\par}
     \vspace{0.05cm}
-    \tikz\node[fill=champsBlue!7, rounded corners=4pt, inner xsep=0.3cm, inner ysep=0.08cm, font=\small]{$\beta_{\mathrm{retained}}=(1-f_m)\beta_0$};\par
+    \tikz\node[fill=champsBlue!7, rounded corners=4pt, inner xsep=0.2cm, inner ysep=0.08cm, font=\footnotesize, align=center]{$\beta_{\mathrm{final}}=(1-f_m)\beta_0+\sum_{\mathrm{reimp}}\beta_{\mathrm{reimp}}$\\[0.06cm]LEWICE: $f_m = 0.7(1-\sin\theta_0)\left[1-e^{-0.0092(K_M-200)}\right]$};\par
   \end{column}
 \end{columns}
 \begin{tikzpicture}[remember picture,overlay]
@@ -631,139 +490,17 @@ Good strong-scaling performance on distributed-memory HPC systems.};
 % ---------------------------------------------------------
 % SLD splashing models: Wright vs ONERA
 % ---------------------------------------------------------
-\begin{frame}{SLD Modeling: Wright vs. ONERA}
-
-\vspace{-0.1cm}
-
-{\small
-Semi-empirical models predict the mass-loss fraction
-resulting from droplet splashing upon impact.
-}
-
-\vspace{0.1cm}
-
-\begin{columns}[T,onlytextwidth]
-
-% WRIGHT
-\begin{column}{0.48\textwidth}
-
-{\color{champsBlue}\bfseries
-LEWICE -- Wright et al.}
-
-\vspace{0.08cm}
-
-{\centering\small$\displaystyle\boxed{f_m = 0.7(1-\sin\theta_0)\left[1-e^{-0.0092(K_M-200)}\right]}$\par}
-
-\vspace{0.2cm}
-
-{\scriptsize
-Splashing criterion: $K_M>200$,
-$\theta_0<\pi/2$, with\par\vspace{0.15cm}
-{\centering$K_M=\dfrac{0.859\,K^{1/2}\left(\rho_w/\mathrm{LWC}\right)^{1/8}}{\sin^{5/4}(\theta_0)}$,\quad $K=Oh\,Re_d^{5/4}$\par}
-}
-\vspace{0.1cm}
-
-\end{column}
-
-% ONERA / TRONTIN
-\begin{column}{0.48\textwidth}
-
-{\color{champsBlue}\bfseries
-ONERA -- Trontin et al.}
-
-\vspace{0.08cm}
-
-{\centering\small$\displaystyle\boxed{f_m =
-1-
-g\left(\frac{\theta}{\theta_c}\right)
-f\left(\frac{K_c-K_0}{K_0}\right)}$\par}
-
-\vspace{0.2cm}
-
-{\scriptsize
-Splashing criterion:
-$K_c=We\,Oh^{-2/5}>K_0=657$.
-}
-
-\end{column}
-
-\end{columns}
-
-\vspace{0.1cm}
-{\centering\small
-\tikz\node[fill=champsBlue!7, rounded corners=4pt, inner sep=3pt]{$\beta_{\mathrm{retained}}=(1-f_m)\,\beta_0$};\par}
-\vspace{0.1cm}
-
-\onslide<2->{%
-\hrule
-
-\vspace{0.25cm}
-
-{\color{champsBlue}\bfseries
-Wright: Secondary-Droplet Reinjection}
-
-\vspace{0.04cm}
-{\centering\small
-$u_{n,\mathrm{post}}=u_{n,\mathrm{imp}}\left(1.075-0.0025\,\alpha_{\mathrm{imp}}\right),\qquad
-u_{t,\mathrm{post}}=u_{t,\mathrm{imp}}\left(0.300-0.0020\,\alpha_{\mathrm{imp}}\right),$\\[0.08cm]
-$D_{\mathrm{new}}=D\,e^{-0.0281K_M}$\par}
-
-\vspace{0.04cm}
-
-\vfill
-
-\LDIbottom{The ejected mass is represented by a secondary-droplet parcel, tracked until domain exit or reimpingement.}
-}
-\begin{tikzpicture}[remember picture,overlay]
-  \node[anchor=south west,font=\tiny,text=gray,inner sep=0pt]
-      at ([xshift=0.1cm,yshift=0.27cm]current page.south west)
-      {\cite{wright2004semi,trontin2016revisited}\qquad $We=\frac{\rho_w U_d^2 D}{\sigma_w},\quad Oh=\frac{\mu_w}{\sqrt{\rho_w\sigma_w D}}$};
-\end{tikzpicture}
-\end{frame}
 
 
 % 8 / 8 --------------------------------------------------------------
-\begin{frame}[t]{SLD: Secondary-Droplet Reimpingement}
-\vspace{0.04cm}
-\begin{columns}[c,onlytextwidth]
-  \begin{column}{0.57\textwidth}
-    \centering
-    \includegraphics[width=0.99\linewidth,height=3.60cm,keepaspectratio]{FIGURES/LAGRANGIAN/dropletSplashing.png}\par
-    \vspace{0.07cm}
-    {\small Secondary parcels are launched from a splash event and tracked toward possible downstream impacts.\par}
-  \end{column}
-  \begin{column}{0.40\textwidth}
-    \LDIhead{Wright-Type Splashing Model}\par
-    \vspace{0.12cm}
-    \setbeamertemplate{enumerate item}{{\color{champsBlue}\bfseries\itshape 0\insertenumlabel}}
-    \begin{enumerate}\setlength\itemsep{0.08cm}
-      \item Evaluate impact velocity and angle.
-      \item Estimate splashed mass fraction.
-      \item Inject secondary-droplet parcels.
-      \item Track new trajectories and impacts.
-      \item Normalize the secondary-droplet contribution and add it to the reimpingement location.
-    \end{enumerate}
-  \end{column}
-\end{columns}
-\vfill
-\begin{center}
-\begin{tikzpicture}
-\node[fill=champsBlue!7, rounded corners=4pt, inner xsep=0.4cm, inner ysep=0.05cm]{%
-$\begin{gathered}
-\beta_{\mathrm{reimp}}=\frac{m_{\mathrm{reimp}}(\mathbf{u}_{\mathrm{reimp}}\cdot\mathbf{n})/A_s}{m_\infty U_\infty/A_\infty}\\[0.15cm]
-\beta_{\mathrm{final}}=(1-f_m)\beta_0+\sum_{\mathrm{reimp}}\beta_{\mathrm{reimp}}
-\end{gathered}$};
-\end{tikzpicture}
-\end{center}
-\vfill
-\SlideRef{wright2004semi,trontin2016revisited}
-\end{frame}
 
 % ---------------------------------------------------------------------------
 % LDI results (3 slides)
 % ---------------------------------------------------------------------------
 % #1: geometric description, #2: Mach, #3: alpha, #4: T_inf,
 % #5: Re, #6: MVD, #7: c_ref
+\providecommand{\LDIMVDLabel}{MVD}\providecommand{\LDIGeomOpts}{}\providecommand{\LDIGeomBoxH}{1.0cm}\providecommand{\LDIGeomImgH}{0.62cm}
+\providecommand{\LDISeedCount}{5k}
 \providecommand{\LDIResultCaseHeader}[8][]{%
 \if\relax\detokenize{#1}\relax
 \begin{columns}[T,onlytextwidth]
@@ -782,7 +519,7 @@ $\begin{gathered}
     \vspace{0.12cm}
     {\centering\small\color{champsBlue}\bfseries
     $\bm{M_\infty=#3}$ \quad $\bm{Re=#6}$ \quad \textbf{AoA} $\bm{=#4^\circ}$\if\relax\detokenize{#5}\relax\else \quad $T_\infty=#5$ K\fi\\[0.1cm]
-    MVD $=#7\,\mu$m \quad $\bm{c_\mathrm{ref}=#8}$ m\par}
+    \LDIMVDLabel{} $=#7\,\mu$m \quad $\bm{c_\mathrm{ref}=#8}$ m\par}
   \end{column}
 \end{columns}
 \else
@@ -790,10 +527,10 @@ $\begin{gathered}
   \begin{column}{0.40\textwidth}
     {\color{champsBlue}\bfseries\scriptsize GEOMETRY}\vspace{0.05cm}
     \fcolorbox{champsBlue!24}{champsBlue!3}{%
-      \parbox[c][1.0cm][c]{0.96\linewidth}{%
+      \parbox[c][\LDIGeomBoxH][c]{0.96\linewidth}{%
         \centering\scriptsize\color{champsBlue!70!black}
-        \includegraphics[width=\linewidth,height=0.62cm,keepaspectratio]{#1}\\[0.04cm]
-        \textbf{#2}
+        \edef\LDIgfx{\noexpand\includegraphics[width=\noexpand\linewidth,height=\LDIGeomImgH,keepaspectratio\LDIGeomOpts]}\LDIgfx{#1}%
+        \if\relax\detokenize{#2}\relax\else\\[0.04cm]\textbf{#2}\fi
       }%
     }
   \end{column}
@@ -802,7 +539,8 @@ $\begin{gathered}
     \vspace{0.12cm}
     {\centering\small\color{champsBlue}\bfseries
     $\bm{M_\infty=#3}$ \quad $\bm{Re=#6}$ \quad \textbf{AoA} $\bm{=#4^\circ}$\if\relax\detokenize{#5}\relax\else \quad $T_\infty=#5$ K\fi\\[0.1cm]
-    MVD $=#7\,\mu$m \quad $\bm{c_\mathrm{ref}=#8}$ m\par}
+    \LDIMVDLabel{} $=#7\,\mu$m \quad $\bm{c_\mathrm{ref}=#8}$ m\\[0.1cm]
+    $\sim$\LDISeedCount{} seeding droplets per bin (27 bins)\par}
   \end{column}
 \end{columns}
 \fi
@@ -822,7 +560,8 @@ $\begin{gathered}
   {\color{champsBlue}\bfseries\scriptsize CASE PARAMETERS}\par\vspace{0.1cm}
   {\centering\small\color{champsBlue}\bfseries
   $\bm{M_\infty=0.23}$ \quad $\bm{Re=5.0\times10^6}$ \quad \textbf{AoA} $\bm{=6^\circ}$\\[0.1cm]
-  MVD $=92\,\mu$m \quad $\bm{c_\mathrm{ref}=0.956}$ m\par}}
+  MVD $=92\,\mu$m \quad $\bm{c_\mathrm{ref}=0.956}$ m\\[0.1cm]
+  $\sim$1M seeding droplets per bin\\[0.05cm] (27 bins)\par}}
 
 \begin{frame}{IPW1-112: Eulerian vs. Lagrangian Results}
 \begin{columns}[c,onlytextwidth]
@@ -838,7 +577,7 @@ $\begin{gathered}
 \begin{tikzpicture}
 \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
       text width=0.92\textwidth, inner sep=3pt, align=center, font=\small] {%
-Excellent Eulerian--Lagrangian agreement, but not yet with experiments.};
+Excellent Eulerian--Lagrangian agreement.};
 \end{tikzpicture}
 \end{center}
 \SlideRef{laurendeau2022summary,papadakis2007large}
@@ -865,33 +604,22 @@ Excellent Eulerian--Lagrangian agreement, but not yet with experiments.};
 \end{frame}
 
 \begin{frame}{IPW1-122: SLD Impingement on a Multi-Element Airfoil}
-\LDIResultCaseHeader[FIGURES/LAGRANGIAN/MDA_GEOMETRY.png]{Slat / main / flap}{0.23}{4}{}{4.8\times 10^6}{92}{0.914}
+\def\LDISeedCount{10k}\def\LDIGeomOpts{,trim=0 0 0 24,clip}\def\LDIGeomBoxH{1.4cm}\def\LDIGeomImgH{1.32cm}\LDIResultCaseHeader[FIGURES/LAGRANGIAN/MDA_TRAJECTORIES.png]{}{0.23}{4}{}{4.8\times 10^6}{92}{0.914}
+\vspace{-0.25cm}
 \begin{columns}[T,onlytextwidth]
-  \begin{column}{0.29\textwidth}
+  \begin{column}{0.32\textwidth}
     \centering
-    \includegraphics[width=\linewidth,height=3.3cm,keepaspectratio]{FIGURES/LAGRANGIAN/CASE_122_SLAT_SLD}\par\vspace{0.03cm}
-    {\color{champsBlue}\bfseries\scriptsize SLAT}
+    \includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{FIGURES/LAGRANGIAN/CASE_122_SLAT_SLD}
   \end{column}
-  \begin{column}{0.29\textwidth}
+  \begin{column}{0.32\textwidth}
     \centering
-    \includegraphics[width=\linewidth,height=3.3cm,keepaspectratio]{FIGURES/LAGRANGIAN/CASE_122_SLAT_MAIN}\par\vspace{0.03cm}
-    {\color{champsBlue}\bfseries\scriptsize MAIN}
+    \includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{FIGURES/LAGRANGIAN/CASE_122_SLAT_MAIN}
   \end{column}
-  \begin{column}{0.29\textwidth}
+  \begin{column}{0.32\textwidth}
     \centering
-    \makebox[\linewidth][l]{\begin{tikzpicture}[spy using outlines={circle,magnification=1.9,size=1.85cm,connect spies,red,line width=0.8pt}]\node[inner sep=0,anchor=south west](im){\includegraphics[width=\linewidth,height=3.3cm,keepaspectratio]{FIGURES/LAGRANGIAN/CASE_122_SLAT_FLAP}};\coordinate (pk) at ($0.772*(im.south east)+0.77*(im.north west)$);\coordinate (ln) at ($1.2*(im.south east)+0.5*(im.north west)$);\spy on (pk) in node at (ln);\end{tikzpicture}}\par\vspace{0.03cm}
-    {\color{champsBlue}\bfseries\scriptsize FLAP}
+    \makebox[\linewidth][c]{\begin{tikzpicture}[spy using outlines={circle,magnification=1.9,size=1.75cm,connect spies,red,line width=0.8pt}]\node[inner sep=0,anchor=south west](im){\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{FIGURES/LAGRANGIAN/CASE_122_SLAT_FLAP}};\coordinate (pk) at ($0.772*(im.south east)+0.77*(im.north west)$);\coordinate (bm) at ($(im.south west)!0.52!(im.south east)$);\coordinate (tm) at ($(im.north west)!0.52!(im.north east)$);\coordinate (ln) at ($(bm)!0.13!(tm)$);\begin{pgfinterruptboundingbox}\spy on (pk) in node at (ln);\end{pgfinterruptboundingbox}\end{tikzpicture}}
   \end{column}
-  \begin{column}{0.10\textwidth}\end{column}
 \end{columns}
-\vfill
-\begin{center}
-\begin{tikzpicture}
-\node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
-      text width=0.92\textwidth, inner sep=3pt, align=center, font=\small] {%
-SLD models improve the $\beta$ prediction, especially on the slat, but not on the other elements, while reimpingement improves the flap peak.};
-\end{tikzpicture}
-\end{center}
 \SlideRef{laurendeau2022summary}
 \end{frame}
 

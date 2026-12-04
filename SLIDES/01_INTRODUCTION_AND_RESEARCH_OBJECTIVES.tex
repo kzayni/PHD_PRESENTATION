@@ -3,118 +3,9 @@
 \input{SLIDES/TRANSITIONS/01_INTRODUCTION_AND_RESEARCH_OBJECTIVES}
 
 % ---------------------------------------------------------------------------
-% Slide 1: Aircraft Icing: Context and Motivation
-% ---------------------------------------------------------------------------
-\begin{frame}{Aircraft Icing: Context and Motivation}
-
-\vspace{0.15cm}
-
-\begin{columns}[T,onlytextwidth]
-\hspace*{\fill}%
-% LEFT COLUMN
-\begin{column}{0.41\textwidth}
-\justifying
-
-\vspace{0.3cm}
-
-{\small Aircraft manufacturers strive to develop
-\textbf{\color{champsBlue}lighter and more
-efficient aircraft}, while ensuring
-\textbf{\color{champsBlue}safe operation} under a wide range
-of atmospheric conditions.}
-
-\vspace{0.2cm}
-
-{\small Among these challenges,
-\textbf{\color{champsBlue}in-flight icing}\\
-remains a major concern.}
-
-\end{column}
-\hspace{0.5cm}%
-% RIGHT COLUMN
-\begin{column}{5.5cm}
-
-\begin{tikzpicture}
-  \begin{scope}
-    \clip[rounded corners=5pt]
-        (0,0) rectangle (5.5,2.75);
-
-    \node[inner sep=0pt] at (2.25,1.375) {
-        \includegraphics[
-            width=6.8cm
-        ]{FIGURES/SECTION_TRANSITION/ICE_WING.jpg}
-    };
-  \end{scope}
-    \node[anchor=north,inner sep=0pt,font=\scriptsize,text=gray]
-        at (2.75,-0.15) {Ice accretion on an aircraft wing*.};
-\end{tikzpicture}
-
-\end{column}
-\hspace*{\fill}%
-
-\end{columns}
-
-\vspace{0.15cm}
-
-% BOTTOM PHYSICAL PROCESS
-\begin{center}
-\vspace{-0.2cm}
-\begin{tikzpicture}
-
-\node[
-    fill=champsBlue!7,
-    rounded corners=4pt,
-    text width=0.9\textwidth+0.4cm,
-    inner xsep=0.05cm, inner ysep=0.25cm,
-    align=center
-] {
-    \textbf{\color{champsBlue}
-    Supercooled droplets}
-    impinge, freeze, and accumulate on aircraft surfaces,\\
-    altering their geometry and aerodynamic behavior.
-};
-
-\end{tikzpicture}
-\end{center}
-
-\vspace{-0.1cm}
-
-\begin{columns}[T,onlytextwidth]
-
-\begin{column}{0.48\textwidth}
-\centering
-{\color{champsBlue}\bfseries
-Aerodynamic Performance Loss}
-
-\vspace{0.08cm}
-{\small Increased drag, reduced lift,\\
-and degraded handling qualities}
-\end{column}
-
-\begin{column}{0.48\textwidth}
-\centering
-{\color{champsBlue}\bfseries
-Flight Safety Risks}
-
-\vspace{0.08cm}
-{\small\centering Potential loss of control\\
-and catastrophic accidents\par}
-\end{column}
-
-\end{columns}
-
-\begin{tikzpicture}[remember picture,overlay]
-  \node[anchor=south west,font=\tiny,text=gray]
-      at ([xshift=0.1cm,yshift=0.27cm]current page.south west)
-      {*Image from Flight Society Foundation\quad\cite{CAO2018353,lynch2001effects,cao2015aircraft}};
-\end{tikzpicture}
-
-\end{frame}
-
-% ---------------------------------------------------------------------------
 % Slide 2: Aircraft Icing: Prediction and Certification
 % ---------------------------------------------------------------------------
-\begin{frame}{Aircraft Icing: Prediction and Certification}
+\begin{frame}{Aircraft Icing: Motivation and Prediction}
 
 \vspace{-0.15cm}
 
@@ -123,11 +14,8 @@ is essential to demonstrate safe operation
 under icing conditions.}
 
 \vspace{0.05cm}
-\vspace{0.25cm}
-{\centering\color{champsBlue}\bfseries\large Three Complementary Approaches\par}
-\vspace{0.1cm}
-
-\vspace{-0.05cm}
+%{\centering\color{champsBlue}\bfseries\large Three Complementary Approaches\par}
+\vspace{0.0cm}
 
 \begin{columns}[T,onlytextwidth]
 
@@ -137,6 +25,8 @@ under icing conditions.}
     {}
     {In-Flight Testing}
     {
+    {\centering\includegraphics[height=2.95cm]{FIGURES/INTRODUCTION/SQ_FLIGHT.jpg}\par}
+    \vspace{0.05cm}
     \textbf{Realistic operating conditions}
 
     \vspace{0.1cm}
@@ -155,6 +45,8 @@ under icing conditions.}
     {}
     {Wind Tunnel Testing}
     {
+    {\centering\includegraphics[height=2.95cm]{FIGURES/INTRODUCTION/SQ_TUNNEL.jpg}\par}
+    \vspace{0.05cm}
     \textbf{Controlled experimental conditions}
 
     \vspace{0.1cm}
@@ -173,6 +65,8 @@ under icing conditions.}
     {}
     {Numerical Simulations}
     {
+    {\centering\includegraphics[height=2.95cm]{FIGURES/INTRODUCTION/SQ_NUMERICAL.jpg}\par}
+    \vspace{0.05cm}
     \textbf{Flexible and cost-effective prediction}
 
     \vspace{0.1cm}
@@ -189,20 +83,23 @@ under icing conditions.}
 
 \vspace{0.1cm}
 
-\begin{center}
-\begin{tikzpicture}
-\node[fill=champsBlue!8, rounded corners=4pt,
-      text width=0.88\textwidth, inner sep=6pt,
-      align=center, font=\small] {%
-\textbf{\color{champsBlue}
-Numerical simulations complement experimental
-testing and\\ motivate the development of
-accurate and robust ice-accretion frameworks.}
-};
-\end{tikzpicture}
-\end{center}
+%\begin{center}
+%\begin{tikzpicture}
+%\node[fill=champsBlue!8, rounded corners=4pt,
+%      text width=0.88\textwidth, inner sep=6pt,
+%      align=center, font=\small] {%
+%\textbf{\color{champsBlue}
+%Numerical simulations complement experimental
+%testing and\\ motivate the development of
+%accurate and robust ice-accretion frameworks.}
+%};
+%\end{tikzpicture}
+%\end{center}
 
-\SlideRef{FAAAppendixC,FAAAppendixO,potapczuk2013aircraft,wright2008user}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north east,font=\tiny,text=gray,inner sep=0pt]
+      at ([xshift=-0.15cm,yshift=-0.62cm]current page.north east) {\cite{FAAAppendixC,FAAAppendixO,potapczuk2013aircraft,wright2008user}};
+\end{tikzpicture}
 \end{frame}
 
 % ---------------------------------------------------------
@@ -213,7 +110,7 @@ accurate and robust ice-accretion frameworks.}
 \begin{columns}[c,onlytextwidth]
 
 % LEFT: steps, highlighted one at a time
-\begin{column}{0.58\textwidth}
+\begin{column}{0.64\textwidth}
 \IcingText{01 \quad Geometry and Mesh Representation}
 {Definition of the initial geometry using
 a \textbf{\color{champsBlue}body-fitted} or
@@ -226,7 +123,7 @@ coefficient \textbf{\color{champsBlue}HTC}.}\par\vspace{0.22cm}
 {\textbf{\color{champsBlue}Droplet trajectories} and collection
 efficiency ${\color{champsBlue}\bm{\beta}}$, yielding the
 impinging water mass flux
-${\color{champsBlue}\bm{\dot{m}_{\mathrm{imp}}}}$.}\par\vspace{0.22cm}
+${\color{champsBlue}\bm{\dot{m}_{\mathrm{imp}}}}$.\;\mbox{\color{red!80!black}\textbf{One-way coupled}: $\mathrm{LWC}/\rho_w \ll 1$}}\par\vspace{0.22cm}
 \IcingText{04 \quad Thermodynamics and Ice Growth}
 {Surface mass and energy balances
 yielding the ice accretion rate
@@ -239,8 +136,8 @@ for the next accretion step.}
 \end{column}
 
 % RIGHT: one image at a time, centred
-\begin{column}{0.40\textwidth}
-\centering
+\begin{column}{0.34\textwidth}
+\centering\begin{minipage}{\linewidth}\centering
 \only<1>{%
   {\scriptsize\color{champsBlue}\bfseries Body-fitted}\par\vspace{0.05cm}
   {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}\fbox{\includegraphics[width=\linewidth,height=2.95cm,keepaspectratio]{FIGURES/INTRODUCTION/meshLE_BF}}}\par\vspace{0.08cm}
@@ -250,11 +147,15 @@ for the next accretion step.}
 \only<3>{\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio,trim=0 0 0 56,clip]{FIGURES/INTRODUCTION/DROPLET}}%
 \only<4>{\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio,trim=0 62 0 0,clip]{FIGURES/INTRODUCTION/ACCRETION}}%
 \only<5>{\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio,trim=0 57 0 0,clip]{FIGURES/INTRODUCTION/UPDATE}}%
+\end{minipage}
 \end{column}
 
 \end{columns}
 
-\SlideRef{messingerClassical,guardoneReview}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,font=\tiny,text=gray,inner sep=0pt]
+      at ([xshift=0.1cm,yshift=0.27cm]current page.south west) {\cite{messingerClassical,guardoneReview}\qquad LWC: liquid water content};
+\end{tikzpicture}
 \end{frame}
 
 % ---------------------------------------------------------
@@ -352,96 +253,6 @@ $\displaystyle
 \SlideRef{bourgault-coteMultilayerAirfoilIce2019,radenac2024workflow}
 \end{frame}
 
-\begin{frame}{Ice Accretion: Key Terminology}
-
-\vspace{0.15cm}
-
-{\small Ice morphology depends on atmospheric and
-aerodynamic conditions and the local freezing process.\par}
-
-\vspace{0.05cm}
-
-\begin{columns}[T,onlytextwidth]
-
-% RIME ICE
-\begin{column}{0.315\textwidth}
-\centering
-{\color{champsBlue}\bfseries\large Rime Ice}
-
-\vspace{0.02cm}
-
-\includegraphics[width=\linewidth,height=3.3cm,keepaspectratio]{FIGURES/INTRODUCTION/CRM_RIME.JPG}
-
-\vspace{0.02cm}
-
-{\footnotesize
-Rapid freezing upon impact, producing
-streamlined, opaque ice deposits.\par}
-\end{column}
-
-% MIXED ICE
-\begin{column}{0.315\textwidth}
-\centering
-{\color{champsBlue}\bfseries\large Mixed Ice}
-
-\vspace{0.02cm}
-
-\includegraphics[width=\linewidth,height=3.3cm,keepaspectratio]{FIGURES/INTRODUCTION/CRM_MIXED.JPG}
-
-\vspace{0.02cm}
-
-{\footnotesize
-Combination of rime- and glaze-like
-ice characteristics.\par}
-\end{column}
-
-% GLAZE ICE
-\begin{column}{0.315\textwidth}
-\centering
-{\color{champsBlue}\bfseries\large Glaze Ice}
-
-\vspace{0.02cm}
-
-\includegraphics[width=\linewidth,height=3.3cm,keepaspectratio]{FIGURES/INTRODUCTION/CRM_GLAZE.JPG}
-
-\vspace{0.02cm}
-
-{\footnotesize
-Partial freezing with liquid-water runback,
-often resulting in complex horn-like shapes.\par}
-\end{column}
-
-\end{columns}
-
-\vspace{0.15cm}
-\noindent\begin{tikzpicture}
-\useasboundingbox (0,-0.12) rectangle (\textwidth,0.12);
-\shade[left color=blue!70!black, right color=red!80!black]
-  (0.16\textwidth,-0.6pt) rectangle (0.83\textwidth,0.6pt);
-\fill[red!80!black] (0.83\textwidth,-3pt) -- (0.845\textwidth,0) -- (0.83\textwidth,3pt) -- cycle;
-\node[fill=white, inner xsep=4pt, inner ysep=1pt, font=\scriptsize\bfseries, text=champsBlue]
-  at (0.5\textwidth,0) {Increasing Ambient Temperature};
-\node[anchor=east, font=\scriptsize\bfseries, text=blue!70!black]
-  at (0.155\textwidth,0) {$T_\infty \approx -20\,^\circ\mathrm{C}$};
-\node[anchor=west, font=\scriptsize\bfseries, text=red!80!black]
-  at (0.85\textwidth,0) {$T_\infty \approx -5\,^\circ\mathrm{C}$};
-\end{tikzpicture}\par
-\vspace{0.08cm}
-
-\justifying{\color{champsBlue}\bfseries
-Supercooled Large Droplets (SLD):}
-{\small
-Large droplets that may splash, rebound,
-and reimpinge downstream. SLD-related accidents motivated their inclusion
-in aircraft certification requirements (Appendix O).\par}
-
-\begin{tikzpicture}[remember picture,overlay]
-  \node[anchor=south west,font=\tiny,text=gray]
-      at ([xshift=0.1cm,yshift=0.27cm]current page.south west)
-      {Images from 2nd Ice Prediction Workshop~\cite{laurendeau2024summary}\quad\cite{FAAAppendixO}};
-\end{tikzpicture}
-
-\end{frame}
 
 % ---------------------------------------------------------
 % Challenges in 3D multilayer ice accretion
@@ -456,7 +267,7 @@ in aircraft certification requirements (Appendix O).\par}
 \begin{column}{0.54\textwidth}
 \IcingText{01 \quad Droplet Impingement}
 {Lagrangian tracking naturally captures individual
-droplet dynamics and enables SLD modeling.
+droplet dynamics and facilitates Supercooled Large Droplet (SLD) modeling.
 \textbf{\color{champsBlue}How can it remain efficient and scalable
 for complex 3D configurations?}}
 \par\vspace{0.2cm}
@@ -482,8 +293,8 @@ ice-accretion predictions without these constraints?}}
 \only<1>{%
   {\scriptsize\color{champsBlue}\bfseries Lagrangian droplet tracking}\par\vspace{0.05cm}
   \movie[width=\linewidth,height=0.5625\linewidth,poster,showcontrols,loop,autostart]%
-    {\includegraphics[width=\linewidth]{FIGURES/INTRODUCTION/DROPLET_POV_poster.png}}%
-    {FIGURES/INTRODUCTION/DROPLET_POV.mp4}}%
+    {\includegraphics[width=\linewidth]{FIGURES/INTRODUCTION/M6_TRAJ_poster.png}}%
+    {FIGURES/INTRODUCTION/M6_TRAJ.mp4}}%
   %{\tiny\itshape\color{gray}POV: You're a supercooled water droplet approaching an aircraft wing.\\No water droplet was harmed making the video.\par}}%
 \only<2>{%
   {\scriptsize\color{champsBlue}\bfseries Direct surface-node displacement}\par\vspace{0.05cm}
@@ -502,9 +313,9 @@ ice-accretion predictions without these constraints?}}
 \SlideRef{lagNodeDisplacement,thompsonDeformation,lavoie2021immersed}
 \end{frame}
 
-\begin{frame}{Research Objectives}
+\begin{frame}{Research Objective}
 
-\vspace{0.12cm}
+\vspace{0.20cm}
 
 % OVERALL OBJECTIVE
 \begin{center}
@@ -517,30 +328,59 @@ ice-accretion predictions without these constraints?}}
     align=center
 ] {
     {\color{champsBlue}\bfseries Overall Objective}\\[0.12cm]
-    Improve the \textbf{\color{champsBlue}robustness and efficiency of
+    Improve the
+    \textbf{\color{champsBlue}robustness and efficiency of
     three-dimensional multilayer ice-accretion simulations},
     with an emphasis on complex geometry evolution.
 };
 \end{tikzpicture}
 \end{center}
+
 \pause
+
+\vspace{0.35cm}
+
+{\color{champsBlue}\bfseries Implementation Requirements}
+
+\vspace{0.20cm}
+
+\IcingText{01 \quad Numerical Framework}
+{Develop within CHAMPS, an in-house, three-dimensional,
+cell-centered finite-volume CFD framework.}
+
+\par\vspace{0.28cm}
+
+\IcingText{02 \quad Parallel Computing}
+{Implement in Chapel to leverage shared- and
+distributed-memory parallelism.}
+
+\par\vspace{0.28cm}
+
+\IcingText{03 \quad Framework Integration}
+{Ensure compatibility with existing CHAMPS modules
+for airflow, droplet impingement, thermodynamics,
+and geometry evolution.}
+
+\end{frame}
+\begin{frame}{Research Specific Objectives}
 
 \vspace{0.30cm}
 
-% THREE CONTRIBUTIONS
 \IcingText{01 \quad Lagrangian Droplet Impingement}
 {Develop efficient and scalable Lagrangian tracking
 methods for complex 3D configurations,
 including SLD effects.}
 
-\par\vspace{0.28cm}
+\par\vspace{0.45cm}
+
 
 \IcingText{02 \quad Three-Dimensional Level-Set Ice Accretion}
 {Develop a robust approach for multilayer
 geometry evolution and surface reconstruction,
 avoiding mesh entanglement.}
 
-\par\vspace{0.28cm}
+\par\vspace{0.45cm}
+
 
 \IcingText{03 \quad Immersed Boundary Method}
 {Extend the existing immersed-boundary flow solver

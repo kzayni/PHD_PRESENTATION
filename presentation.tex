@@ -53,8 +53,10 @@ menuwidth={0.35\paperwidth}
 \usepackage[table]{xcolor}
 % In your preamble
 \usepackage{tikz}
+\usepackage{appendixnumberbeamer}
 % In preamble
 \usepackage{multimedia}
+\usepackage{pdfpc} % speaker notes for pdfpc: \pdfpcnote{...} inside a frame
 \usepackage{media9}
 \usepackage{animate}
 \usetikzlibrary{arrows.meta, positioning, fit, spy}
@@ -130,7 +132,7 @@ arc = 0mm
     line width=0.5pt,
     inner sep=0.22cm,
     text width=\dimexpr\linewidth-0.44cm\relax,
-    minimum height=2.9cm,
+    minimum height=6.55cm,
     align=left,
     anchor=north west
 ] at (0,0) {%
@@ -191,6 +193,13 @@ arc = 0mm
 \vspace{0.06cm}
 }
 
+
+% Mesh image sized and framed to match a plot's axes box
+\newlength{\plotH}
+\newcommand{\matchedMesh}[3]{%
+  \settoheight{\plotH}{\includegraphics[#2]{#3}}%
+  \raisebox{0.1145\plotH}{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}%
+  \fbox{\includegraphics[height=0.845\plotH]{#1}}}}
 \begin{document}
 
 \title [Level Set Icing]{\Large Numerical Modeling of Three-Dimensional Multilayer\\ In-Flight Ice Accretion Using a Level-Set Method} 
@@ -201,7 +210,8 @@ arc = 0mm
 \date{\small December 14, 2026}
 \institute{Polytechnique Montreal}
 
-\begin{frame}[plain]
+{\hidewatermarktrue
+\begin{frame}[plain,noframenumbering]
 \vspace{-0.5cm}
 \begin{columns}
 \column{.05\textwidth}
@@ -210,8 +220,9 @@ arc = 0mm
 \column{.05\textwidth}
 \end{columns}
 \end{frame}
+}
 
-\begin{frame}{Table of Contents}
+\begin{frame}[noframenumbering]{Table of Contents}
 \setbeamertemplate{section in toc}{%
   {\color{champsBlue}\bfseries\itshape\ifnum\inserttocsectionnumber<10 0\fi\inserttocsectionnumber}%
   \quad{\color{champsBlue}\inserttocsection}\par}
@@ -230,9 +241,11 @@ arc = 0mm
 
 \nocite{clift2005bubbles,OSHER2004,FROLKOVIC2015214,lavoieLevelSet,alessandroLevelSet,dapogny2014mmg}
 \setbeamertemplate{frametitle continuation}{}
-\begin{frame}[allowframebreaks]{References}
+\begin{frame}[allowframebreaks,noframenumbering]{References}
 \footnotesize
 \bibliography{references}
 \end{frame}
+
+\input{SLIDES/08_SUPPLEMENTARY}
 
 \end{document}

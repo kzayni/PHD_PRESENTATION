@@ -54,72 +54,81 @@ Either a single \textbf{\color{champsBlue}Median Volumetric Diameter (MVD)} or a
 \end{frame}
 
 
-\begin{frame}{Droplet Impingement: Lagrangian vs. Eulerian}
+\begin{frame}{State of the Art: Droplet Impingement Methods}
 \vspace{-0.1cm}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{0.48\textwidth}
-\centering
-{\color{champsBlue}\bfseries\large Lagrangian}\par
-\vspace{0.10cm}
-\parbox[c][0.46\textheight][c]{\linewidth}{\centering{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}\fbox{\includegraphics[width=0.96\linewidth,height=0.44\textheight,keepaspectratio]{FIGURES/LAGRANGIAN/DROP_SOLUTION.png}}}}
 
-\vspace{0.10cm}
-{\small
-\textbf{Particle-based:}
-$\mathbf{x}_d(t)$, $\mathbf{u}_d(t)$\par
-Individual trajectories integrated through the flow.
-\par}
-\vspace{0.12cm}
+% Step 1 and 3: Lagrangian -- Step 2: Eulerian
+\begin{overlayarea}{\textwidth}{0.66\textheight}
+\only<1,3>{%
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.58\textwidth}
+{\color{champsBlue}\bfseries\Large Lagrangian}\par
+\vspace{0.24cm}
+{\small\textbf{Particle-based:} $\mathbf{x}_d(t)$, $\mathbf{u}_d(t)$\par}
+\vspace{0.20cm}
+{\small Individual trajectories integrated through the flow.\par}
+\vspace{0.22cm}
 {\scriptsize
-{\color{champsBlue}\textbf{ODEs:}}\quad$\left\{\begin{aligned}
-\dot{\mathbf{x}}_d&=\mathbf{u}_d\\[-1pt]
-\dot{\mathbf{u}}_d&=F(\mathbf{u}_a-\mathbf{u}_d)+\mathbf{g}
-\end{aligned}\right.$\par}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+  \textbf{LEWICE} (1982) & Early use of Lagrangian tracking for ice accretion. \\ \noalign{\vskip 4pt}
+  \textbf{Rendall et al.} (2014) & Face-to-face trajectory integration. \\ \noalign{\vskip 4pt}
+  \begin{tabular}[t]{@{}l@{}}\textbf{Bellosta et al.} (2023),\\ \textbf{Porter et al.} (2022)\end{tabular} & Adaptive droplet seeding. \\ \noalign{\vskip 4pt}
+  \begin{tabular}[t]{@{}l@{}}\textbf{Baldan et al.} (2021),\\ \textbf{Sabri et al.} (2024)\end{tabular} & Parallel workload balancing. \\
+\end{tabularx}\par}
+\vspace{0.22cm}
+{\small
+\textbf{\color{champsBlue}Advantage:} direct access to impact / SLD physics.\\[2pt]
+\textbf{\color{champsBlue}Trade-off:} high tracking cost, irregular workloads.\par}
 \end{column}
-
-\begin{column}{0.48\textwidth}
+\begin{column}{0.37\textwidth}
 \centering
-{\color{champsBlue}\bfseries\large Eulerian}\par
-\vspace{0.10cm}
-\parbox[c][0.46\textheight][c]{\linewidth}{\centering{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}\fbox{\includegraphics[
-    width=0.96\linewidth,
-    height=0.44\textheight,
-    keepaspectratio
-]{FIGURES/LAGRANGIAN/DropletVolumeFraction.png}}}}
-
-\vspace{0.10cm}
-{\small
-\textbf{Field-based:}
-$\alpha(\mathbf{x})$, $\mathbf{u}_d(\mathbf{x})$\par
-Continuum equations on the computational mesh.
-\par}
-\vspace{0.12cm}
-{\scriptsize
-{\color{champsBlue}\textbf{PDEs:}}\quad$\left\{\begin{aligned}
-\partial_t\alpha+\nabla\cdot(\alpha\mathbf{u}_d)&=0\\[-1pt]
-\partial_t\mathbf{u}_d+(\mathbf{u}_d\cdot\nabla)\mathbf{u}_d&=F(\mathbf{u}_a-\mathbf{u}_d)+\mathbf{g}
-\end{aligned}\right.$\par}
+{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}%
+\fbox{\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{FIGURES/LAGRANGIAN/DROP_SOLUTION.png}}}
 \end{column}
 \end{columns}
+}%
+\only<2>{%
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.58\textwidth}
+{\color{champsBlue}\bfseries\Large Eulerian}\par
+\vspace{0.24cm}
+{\small\textbf{Field-based:} $\alpha(\mathbf{x})$, $\mathbf{u}_d(\mathbf{x})$\par}
+\vspace{0.20cm}
+{\small Continuum PDEs solved on the computational mesh.\par}
+\vspace{0.22cm}
+{\scriptsize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+  \textbf{Bourgault et al.} (1999) & First Eulerian droplet model (FENSAP-ICE). \\ \noalign{\vskip 4pt}
+  \begin{tabular}[t]{@{}l@{}}\textbf{Jung \& Myong} (2013),\\ \textbf{Blanchet et al.} (2022)\end{tabular} & Improved numerical properties. \\ \noalign{\vskip 4pt}
+  \begin{tabular}[t]{@{}l@{}}\textbf{Capizzano et al.} (2014),\\ \textbf{Lavoie et al.} (2022)\end{tabular} & First IBM implementations. \\ \noalign{\vskip 4pt}
+\end{tabularx}\par}
+\vspace{0.22cm}
+{\small
+\textbf{\color{champsBlue}Advantage:} regular, scalable field solution.\\[2pt]
+\textbf{\color{champsBlue}Trade-off:} numerical diffusion, trajectory crossing.\par}
+\end{column}
+\begin{column}{0.37\textwidth}
+\centering
+{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}%
+\fbox{\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{FIGURES/LAGRANGIAN/DropletVolumeFraction.png}}}
+\end{column}
+\end{columns}
+}%
+\end{overlayarea}
 
 \vfill
-\begin{columns}[T,onlytextwidth]
-\begin{column}{0.48\textwidth}
-\colorbox{champsBlue!7}{%
-\parbox{0.94\linewidth}{\vspace{0.09cm}\centering\scriptsize
-\textbf{Advantage:} direct access to impact / SLD physics.\\[1pt]
-\textbf{Trade-off:} potentially costly, high memory usage.
-\vspace{0.09cm}}}
-\end{column}
-\begin{column}{0.48\textwidth}
-\colorbox{champsBlue!7}{%
-\parbox{0.94\linewidth}{\vspace{0.09cm}\centering\scriptsize
-\textbf{Advantage:} regular, scalable field solution.\\[1pt]
-\textbf{Trade-off:} numerical dissipation, spurious oscillations.
-\vspace{0.09cm}}}
-\end{column}
-\end{columns}
-\SlideRef{bourgault1999finite,bellosta2023lagrangian}
+\onslide<3->{%
+\begin{tikzpicture}
+\node[fill=champsBlue!7, rounded corners=4pt, inner sep=4pt, text width=0.97\textwidth, align=center]{%
+{\color{champsBlue}\bfseries Present Work}\\[0.08cm]
+{\small
+Combine adaptive seeding, ray-tracing-enhanced trajectory integration\\
+and predictive workload balancing to develop an \textbf{\color{champsBlue}efficient and scalable 3D} Lagrangian framework.
+}};
+\end{tikzpicture}}
+\SlideRef{macarthur1982mathematical,rendall2014finite,bellosta2023lagrangian,porter2022comparison,baldan2021scalable,sabri2024study,bourgault1999finite,JUNG2013459,blanchet2022conservative,capizzano2014eulerian,lavoieDroplets}
 \end{frame}
 
 % ---------------------------------------------------------------------------
@@ -240,24 +249,30 @@ where they contribute to surface impingement.
 
 \vspace{0.12cm}
 \noindent
-\begin{minipage}[c]{0.72\textwidth}
+\begin{minipage}[c]{0.68\textwidth}
   \centering\small
   $\mathbf p(u,v)=(1-u)(1-v)\mathbf P_{00}+u(1-v)\mathbf P_{10}+(1-u)v\,\mathbf P_{01}+uv\,\mathbf P_{11}$\par
   \vspace{0.02cm}
-  \tikz\draw[-{Stealth[length=6pt,width=6pt]},line width=1.6pt,red!80!black,line cap=round] (0,0) -- (0,-0.45);\par
+  \tikz\draw[-{Stealth[length=6pt,width=6pt]},line width=1.6pt,red!80!black,line cap=round] (0,0) -- (0,-0.40);\par
   \vspace{0.02cm}
   {\footnotesize Find \((t,u,v)\) such that \(\mathbf O+t\mathbf D=\mathbf p(u,v)\)\\[1pt]
-  $\Rightarrow$ leads to a \textbf{\color{champsBlue}quadratic equation}, solved by Ramsey et al.\par}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.24\textwidth}
+  $\Rightarrow$ leads to a \textbf{\color{champsBlue}quadratic equation}, solved by Ramsey et al.'s analytical\\ ray--bilinear patch intersection algorithm.\par}
+\end{minipage}%
+\begin{minipage}[c]{0.26\textwidth}
   \centering
-  \includegraphics[width=\linewidth,height=2.2cm,keepaspectratio]{FIGURES/LAGRANGIAN/GARP_STEP_0}
+  {\setlength{\fboxsep}{2pt}\colorbox{white}{%
+  \begin{tikzpicture}
+    \node[inner sep=0pt,anchor=south west] (img) at (0,0) {\includegraphics[width=0.92\linewidth,height=2.1cm,keepaspectratio]{FIGURES/LAGRANGIAN/GARP_STEP_0}};
+    \begin{scope}[x={(img.south east)},y={(img.north west)}]
+      \node[font=\bfseries\footnotesize,text=red!80!black,fill=white,inner sep=0.8pt] at (0.72,0.63) {$t$};
+    \end{scope}
+  \end{tikzpicture}}}
 \end{minipage}
 \SlideRef{ZAYNI2026112019}
 \end{frame}
 
 % 5 / 8 --------------------------------------------------------------
-\begin{frame}[t]{GARP: Geometric Approach to Ray/Bilinear Patch Intersections}
+\begin{frame}[t]{\large Present Work: Geometric Approach to Ray/Bilinear Patch Intersections (GARP)}
 
 \vspace{0.06cm}
 
@@ -303,7 +318,7 @@ to a line--line intersection problem.};\par}
 
 \begin{center}
   {\small\color{champsBlue}\bfseries
-  Execution-Time Reduction (1 million random ray--patch tests)}\par
+  Execution-Time Reduction (1 million ray--patch tests)}\par
   \vspace{0.09cm}
   \begin{tabular}{lcc}
     & \textbf{vs. two triangles} & \textbf{vs. Ramsey} \\
@@ -553,22 +568,29 @@ Good strong-scaling performance on distributed-memory HPC systems.};
 \providecommand{\HtailSide}{%
   {\color{champsBlue}\bfseries\scriptsize GEOMETRY}\par\vspace{0.05cm}
   \fcolorbox{champsBlue!24}{champsBlue!3}{%
-    \parbox[c][1.25cm][c]{0.94\linewidth}{\centering\scriptsize\color{champsBlue!70!black}
-      \includegraphics[width=\linewidth,height=0.85cm,keepaspectratio]{FIGURES/LAGRANGIAN/HTAIL_HORIZONTAL.png}\\[0.04cm]
+    \parbox[c][2.0cm][c]{0.98\linewidth}{\centering\scriptsize\color{champsBlue!70!black}
+      \begin{tikzpicture}
+        \node[inner sep=0pt,anchor=south west] (img) at (0,0) {\includegraphics[width=\linewidth,height=2.0cm,keepaspectratio]{FIGURES/LAGRANGIAN/BETA_HTAIL_EUL_SLICE.png}};
+        \begin{scope}[x={(img.south east)},y={(img.north west)}]
+          \draw[-{Stealth[length=4pt]},red!80!black,line width=0.9pt] (0.12,0.86) -- (0.235,0.66);
+          \node[font=\bfseries\tiny,text=red!80!black,anchor=east] at (0.13,0.88) {Slice};
+        \end{scope}
+      \end{tikzpicture}\\[0.04cm]
       \textbf{NACA 64A008 H-tail}}}\par
   \vspace{0.3cm}
   {\color{champsBlue}\bfseries\scriptsize CASE PARAMETERS}\par\vspace{0.1cm}
   {\centering\small\color{champsBlue}\bfseries
-  $\bm{M_\infty=0.23}$ \quad $\bm{Re=5.0\times10^6}$ \quad \textbf{AoA} $\bm{=6^\circ}$\\[0.1cm]
-  MVD $=92\,\mu$m \quad $\bm{c_\mathrm{ref}=0.956}$ m\\[0.1cm]
+  $\bm{M_\infty=0.23}$ \quad $\bm{Re=5.0\times10^6}$\\[0.1cm]
+  \textbf{AoA} $\bm{=6^\circ}$ \quad MVD $=92\,\mu$m\\[0.1cm]
+  $\bm{c_\mathrm{ref}=0.956}$ m\\[0.1cm]
   $\sim$1M seeding droplets per bin\\[0.05cm] (27 bins)\par}}
 
 \begin{frame}{IPW1-112: Eulerian vs. Lagrangian Results}
 \begin{columns}[c,onlytextwidth]
-  \begin{column}{0.33\textwidth}
+  \begin{column}{0.44\textwidth}
     \HtailSide
   \end{column}
-  \begin{column}{0.66\textwidth}\centering
+  \begin{column}{0.54\textwidth}\centering
     \includegraphics[width=\linewidth,height=6.3cm,keepaspectratio]{FIGURES/LAGRANGIAN/CASE_112_DISTRIBUTION}
   \end{column}
 \end{columns}
@@ -585,10 +607,10 @@ Excellent Eulerian--Lagrangian agreement.};
 
 \begin{frame}{IPW1-112: Effect of SLD Models}
 \begin{columns}[c,onlytextwidth]
-  \begin{column}{0.33\textwidth}
+  \begin{column}{0.44\textwidth}
     \HtailSide
   \end{column}
-  \begin{column}{0.66\textwidth}\centering
+  \begin{column}{0.54\textwidth}\centering
     \includegraphics[width=\linewidth,height=6.3cm,keepaspectratio]{FIGURES/LAGRANGIAN/CASE_112_SLD}
   \end{column}
 \end{columns}

@@ -100,7 +100,7 @@
 \SlideRef{OSHER198812,OSHER2004,PENA2016278,lavoieLevelSet,alessandroLevelSet}
 \end{frame}
 
-\begin{frame}[t]{State of the Art: Ice-Accretion Methods}
+\begin{frame}[t]{State of the Art: Ice Shape Evolution Methods}
 
 \vspace{-0.05cm}
 
@@ -109,48 +109,48 @@
 \vspace{0.02cm}
 
 {\small
-\renewcommand{\arraystretch}{1.05}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.63\textwidth}@{}}
-  \textbf{Ozcer et al.}~\cite{Ozcer_2019} &
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+  \textbf{Ozcer et al.} (2019) &
   Surface-node displacement with surface wrapping to improve mesh quality (FENSAP-ICE).\newline
   Among the first deterministic approaches to reproduce scallop-like ice structures, previously associated with stochastic models. \\
 \end{tabular}
 }
 
-\vspace{0.06cm}
+\vspace{0.02cm}
 {\color{champsBlue!40}\hrule}
-\vspace{0.06cm}
+\vspace{0.02cm}
 
 \LDIhead{Level-Set-Based Approaches}
 
 \vspace{0.02cm}
 
 {\small
-\renewcommand{\arraystretch}{1.05}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.63\textwidth}@{}}
-  \textbf{Peña et al.}~\cite{PENA2016278} &
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+  \textbf{Peña et al.} (2016) &
   2D/3D single-step level-set formulation. \\
 
-  \textbf{Bourgault-Côté et al.}~\cite{bourgault-coteMultilayerAirfoilIce2019} &
+  \textbf{Bourgault-Côté et al.} (2019) &
   2D multilayer mass-adapted level-set approach. \\
 
-  \textbf{Lavoie et al.}~\cite{lavoieLevelSet}\,/\,\textbf{Al-Kebsi et al.}~\cite{alkebsiPhd} &
+  \textbf{Lavoie et al.} (2022), \textbf{Al-Kebsi et al.} (2020) &
   2D level-set method coupled with IBM Euler\,/\,RANS solvers. \\
 \end{tabular}
 }
 
-\vspace{0.06cm}
+\vspace{0.02cm}
 {\color{champsBlue!40}\hrule}
-\vspace{0.06cm}
+\vspace{0.02cm}
 
 \LDIhead{Hybrid Approaches}
 
 \vspace{0.02cm}
 
 {\small
-\renewcommand{\arraystretch}{1.05}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.63\textwidth}@{}}
-  \textbf{Donizetti et al.}~\cite{alessandroLevelSet}\newline{\tiny\itshape\color{gray}(developed concurrently)} &
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+  \textbf{Donizetti et al.} (2025)\newline{\tiny\itshape\color{gray}(developed concurrently)} &
   Discrete level-set method converting a Lagrangian solution into an Eulerian field. \\
 \end{tabular}
 }
@@ -159,20 +159,15 @@
 
 \begin{center}
 \begin{tikzpicture}
-  \node[
-    fill=champsBlue!7,
-    rounded corners=4pt,
-    inner sep=4pt,
-    text width=0.92\textwidth
-  ]{
-    {\color{champsBlue}\bfseries Present Work}\\[0.08cm]
-    \small
-    Investigate the ability of a \textbf{\color{champsBlue}continuous (PDE)} level-set
-    formulation to capture \textbf{\color{champsBlue}complex 3D ice features} in \textbf{\color{champsBlue}multilayer} simulations.
-  };
+\node[fill=champsBlue!7, rounded corners=4pt, inner sep=4pt, text width=0.86\textwidth, align=center]{%
+{\color{champsBlue}\bfseries Present Work}\\[0.08cm]
+{\small
+Investigate the ability of a \textbf{\color{champsBlue}continuous (PDE)} level-set formulation\\
+to capture \textbf{\color{champsBlue}complex 3D ice features} in \textbf{\color{champsBlue}multilayer} simulations.
+}};
 \end{tikzpicture}
 \end{center}
-
+\vspace{0.15cm}
 \SlideRef{Ozcer_2019,PENA2016278,bourgault-coteMultilayerAirfoilIce2019,lavoieLevelSet,alkebsiPhd,alessandroLevelSet}
 \end{frame}
 
@@ -230,7 +225,7 @@
    {\color{champsBlue}\bfseries Spatial Reconstruction}\par
    \vspace{0.07cm}
    {\small\noindent \textbf{\color{champsBlue}Second-order upwind}; weighted least-squares
-   gradients; Venkatakrishnan limiter.\par}
+   gradients.\par}
  \end{column}
 \end{columns}
 \SlideRef{FROLKOVIC2015214,hairer1996}
@@ -359,20 +354,16 @@ $\phi=0$ interface within each mesh element.
 {\color{champsBlue}\bfseries
 Global Volume Evaluation}
 
-\par\vspace{0.04cm}
-{\centering
-$\displaystyle V_{\mathrm{ice}}^{\mathrm{LS}}(t)
+\[
+V_{\mathrm{ice}}^{\mathrm{LS}}(t)
 =
-\sum_{K\in\mathcal{T}}
-\operatorname{Vol}\left(K\cap\{\phi(t)<0\}\right)
--
-V_{\mathrm{initial}}$\par}
-\vspace{0.04cm}
+\sum_{K\in\mathcal{T}} V_K^{-}(t),
+\qquad
+V_K^{-}(t)
+=
+\operatorname{Vol}(K\cap\{\phi(t)<0\})
+\]
 
-{\small
-The reconstructed ice volume is compared with
-the expected volume obtained from the accreted ice mass.
-}
 
 \vfill
 
@@ -569,24 +560,29 @@ spanwise ice features while maintaining a conformal extracted surface.};
   \end{column}
   \hfill
   \begin{column}{0.32\textwidth}
-    {\color{champsBlue}\bfseries Single Step vs. 10 Layers}
-    \vspace{0.10cm}
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{FIGURES/LEVELSET/CASE_362_slices_L010_IPW_SPEC}\par
+    {\tiny\color{gray} IPW slice locations used for the MCCS.\par}
+    \vspace{0.15cm}
+    \raggedright
+    {\color{champsBlue}\small\bfseries Single Step vs. 10 Layers}
+    \vspace{0.04cm}
 
-    \small Multilayer predictions reproduce horn and scallop development
+    \footnotesize Multilayer predictions reproduce horn and scallop development
     not captured in one step.
-    \vspace{0.30cm}
+    \vspace{0.12cm}
 
-    {\color{champsBlue}\bfseries Experimental Comparison}
-    \vspace{0.10cm}
+    {\color{champsBlue}\small\bfseries Experimental Comparison}
+    \vspace{0.04cm}
 
-    \small Reasonably good overall agreement of the
+    \footnotesize Reasonably good overall agreement of the
     maximum combined cross section (MCCS).
-    \vspace{0.25cm}
+    \vspace{0.12cm}
 
-    {\color{red!70!black}\bfseries Remaining Discrepancies}
-    \vspace{0.10cm}
+    {\color{red!70!black}\small\bfseries Remaining Discrepancies}
+    \vspace{0.04cm}
 
-    \small Horn orientation and impingement limits;
+    \footnotesize Horn orientation and impingement limits;
     further investigation needed on roughness height and HTC.
   \end{column}
 \end{columns}

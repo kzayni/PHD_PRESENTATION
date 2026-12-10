@@ -330,6 +330,60 @@ governs their response to the flow.}};
 \SlideRef{clift2005bubbles}
 \end{frame}
 
+\begin{frame}{Droplet Initialization: Gravitational Settling}
+
+\textbf{\color{champsBlue}Physical Consideration}
+
+Large droplets may exhibit a non-negligible settling
+velocity relative to the surrounding air due to gravity.
+
+\vspace{0.25cm}
+
+\textbf{\color{champsBlue}Terminal Velocity Correlation}
+
+The terminal droplet Reynolds number is estimated
+from the Galileo number:
+
+\[
+Re_{d,t} =
+\left(
+2.33\,Ga^{0.018}
+-
+1.53\,Ga^{-0.016}
+\right)^{13.3},
+\qquad
+Ga = \frac{d_p^{3}\, g\, (\rho_w-\rho_{a,\infty})\,\rho_{a,\infty}}{\mu_{a,\infty}^{2}}
+\]
+
+The corresponding terminal settling velocity is:
+
+\[
+V_t = \frac{\mu_{a,\infty} Re_{d,t}}
+{\rho_{a,\infty} d_p}
+\]
+
+\vspace{0.15cm}
+
+\textbf{\color{champsBlue}Droplet Velocity Initialization}
+
+\[
+\boxed{
+\mathbf{u}_{d,0}
+=
+\mathbf{u}_{a,0}
++
+V_t\,\hat{\mathbf{g}}
+}
+\]
+
+\begin{center}
+\small
+Gravitational settling is accounted for through
+the initial droplet velocity.
+\end{center}
+
+\end{frame}
+
 \begin{frame}{Adaptive Seeding: Convergence-Driven Refinement}
 \LDIhead{Global Convergence}\par
 \vspace{0.15cm}
@@ -665,6 +719,13 @@ SLD splashing corrections improve experimental agreement.};
 
 \section{Lagrangian Results}
 
+\begin{frame}{Eulerian vs.\ Lagrangian Collection Efficiency}
+\vfill
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{FIGURES/LAGRANGIAN/BETA_EUL_vs_LAG_RT1E3_MVD.png}
+\vfill
+\end{frame}
+
 \begin{frame}[t]{IPW1-112: Impact Zone and Droplet Distribution}
 \vspace{0.05cm}
 \centering
@@ -796,6 +857,29 @@ SLD splashing corrections improve experimental agreement.};
 \end{frame}
 
 \section{Level-Set Results}
+
+\begin{frame}[t]{Surface Smoothing: Taubin Filter}
+\vspace{0.05cm}
+{\small Two-pass Laplacian low-pass filter (Taubin): a shrinking pass ($\lambda>0$) followed by an inflating pass ($\mu<0$) removes high-frequency noise while preserving ice shape and volume.\par}
+\vspace{0.1cm}
+{\footnotesize $k_{pb}=\frac{1}{\lambda}+\frac{1}{\mu}=0.01,\quad \lambda=0.33$; also applicable to surface fields (e.g.\ $\beta$).\par}
+\vspace{0.15cm}
+\centering
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.00cm,keepaspectratio]{FIGURES/SUPP/SMOOTHING_EFFECTS_FIRST_LAYER}\par{\scriptsize\color{champsBlue}\bfseries First ice layer}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.480\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.00cm,keepaspectratio]{FIGURES/SUPP/SMOOTHING_EFFECTS_5_LAYERS}\par{\scriptsize\color{champsBlue}\bfseries Final ice shape (5 layers)}
+\end{minipage}\par\vspace{0.08cm}
+\vfill
+{\footnotesize\color{gray} Smoothing improves interface regularity in the first layer and prevents the accumulation of geometric distortions in the final ice shape.\par}
+\vspace{0.1cm}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,font=\tiny,text=gray]
+      at ([xshift=0.1cm,yshift=0.27cm]current page.south west)
+      {\cite{taubinFilter}};
+\end{tikzpicture}
+\end{frame}
 
 \begin{frame}[t]{IPW1 Case 241: Surface Quantities}
 \vspace{0.05cm}
@@ -929,6 +1013,31 @@ SLD splashing corrections improve experimental agreement.};
 \end{minipage}\par\vspace{0.08cm}
 \vfill
 {\footnotesize\color{gray} Ice shape from a single spanwise slice compared with the maximum combined cross-section (MCCS) of the 3D ice shape.\par}
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t]{IPW1 Cases 361 \& 362: Ice Mass}
+\vspace{0.6cm}
+\centering
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ccccc}
+  \toprule
+  \textbf{\color{champsBlue}Case} & \textbf{\color{champsBlue}Layers} & \textbf{\color{champsBlue}Simulated} & \textbf{\color{champsBlue}Corrected exp.} & \textbf{\color{champsBlue}Relative error} \\
+       &        & [kg/m]    & [kg/m]         & [\%] \\
+  \midrule
+  \multirow{2}{*}{361}
+    & 1 & 2.21 & \multirow{2}{*}{1.90} & $+16.3$ \\
+    & 5 & 1.96 &                       & $+3.2$  \\
+  \midrule
+  \multirow{2}{*}{362}
+    & 1 & 1.96 & \multirow{2}{*}{1.62} & $+21.0$ \\
+    & 10 & 1.69 &                       & $+4.3$  \\
+  \bottomrule
+\end{tabular}
+\par}
+\vfill
+{\footnotesize\color{gray} Comparison of simulated and corrected experimental ice masses per unit leading-edge length for IPW-1 Cases 361 and 362. Ice mass is evaluated over the experimental measurement segment (0.20~m along the leading edge).\par}
 \vspace{0.1cm}
 \end{frame}
 
@@ -1069,6 +1178,102 @@ Therefore, if initially $|\nabla\phi_0|=1$, then $\boxed{|\nabla\phi|=1}$
 \vspace{0.1cm}
 \end{frame}
 
+\begin{frame}{Level-Set: Approximate Jacobian}
+
+\textbf{\color{champsBlue}Spatial Residual}
+
+\[
+R_i(\phi) =
+\sum_{f\in\partial\Omega_i}
+F_f(\phi_f-\phi_i),
+\qquad
+F_f=\mathbf{V}_f\cdot\mathbf{S}_f
+\]
+
+\textbf{\color{champsBlue}First-Order Upwind Linearization}
+
+For an internal face shared by cells $i$ and $j$, with $F^+=\max(F,0)$ and $F^-=\min(F,0)$:
+
+\[
+\boxed{
+\widetilde{\mathbf{J}}_f =
+\begin{bmatrix}
+-F^- & F^- \\
+-F^+ & F^+
+\end{bmatrix}
+}
+\qquad
+\mathbf{A} =
+\frac{\mathbf{M}}{\gamma\Delta t}
++\widetilde{\mathbf{J}}
+\]
+
+\textbf{\color{champsBlue}Properties}
+
+\begin{itemize}
+    \item Second-order residual, first-order approximate Jacobian.
+    \item Velocity-divergence correction included.
+    \item Compact stencil involving direct face neighbors.
+    \item Nonnegative diagonal and nonpositive off-diagonal entries.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Level-Set: Second-Order Jacobian}
+\small
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+
+\textbf{\color{champsBlue}Second-Order Face Reconstruction}
+
+\[
+\phi_f^L = \phi_i + \Psi_i \nabla\phi_i \cdot \mathbf{d}_{if},
+\qquad
+\phi_f^R = \phi_j + \Psi_j \nabla\phi_j \cdot \mathbf{d}_{jf}
+\]
+
+\textbf{\color{champsBlue}Jacobian of the Spatial Residual}
+
+\[
+\boxed{
+J_{ik}^{f} =
+F^+\frac{\partial\phi_f^L}{\partial\phi_k}
++ F^-\frac{\partial\phi_f^R}{\partial\phi_k}
+- F\delta_{ik}
+}
+\]
+
+\[
+\frac{\partial\phi_f^L}{\partial\phi_k}
+=
+\underbrace{\delta_{ik}}_{\text{First order}}
++
+\underbrace{
+\Psi_i\mathbf{d}_{if}\cdot
+\frac{\partial\nabla\phi_i}{\partial\phi_k}
+}_{\text{Gradient derivative}}
++
+\underbrace{
+(\nabla\phi_i\cdot\mathbf{d}_{if})
+\frac{\partial\Psi_i}{\partial\phi_k}
+}_{\text{Limiter derivative}}
+\]
+
+\textbf{\color{champsBlue}Computational Implications}
+
+\begin{itemize}
+    \item Extended stencil due to gradient reconstruction.
+    \item Increased matrix assembly and storage costs.
+    \item Additional complexity due to nonlinear limiters.
+\end{itemize}
+
+\vspace{0.1cm}
+
+\textbf{\color{champsBlue}Present Work:}
+First-order approximate Jacobian retained to preserve
+a compact stencil while maintaining a second-order spatial residual.
+
+\end{frame}
+
 \begin{frame}[t]{Level-Set Advection: Convergence}
 \vspace{0.05cm}
 \centering
@@ -1175,4 +1380,103 @@ Exact solution: $\phi(\mathbf{x},t) = |\mathbf{x}-\mathbf{x}_c| - (r_0 + V_n t)$
 \vfill
 {\footnotesize\color{gray} Predicted 3D ice accretion on the RG15 wing: layer-by-layer evolution and final iced geometry.\par}
 \vspace{0.1cm}
+\end{frame}
+
+\section{Discussions}
+
+% ---------------------------------------------------------------
+\begin{frame}[t]{Discussion: Eulerian vs.\ Lagrangian Droplet Impingement}
+\vspace{-0.05cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.54\textwidth}
+\centering
+{\color{champsBlue}\bfseries NACA0012 (IPW3): Spatial Convergence}\par
+\vspace{0.10cm}
+\includegraphics[width=\linewidth,height=0.52\textheight,keepaspectratio]{FIGURES/DISCUSSIONS/NACA0012_IPW3_EUL_VS_LAG_ADJUSTED.eps}\par
+\vspace{0.05cm}
+{\scriptsize\color{gray} Integrated collected-water mass, MVD $=20~\mu$m.\par}
+\end{column}
+\begin{column}{0.43\textwidth}
+\centering
+{\color{champsBlue}\bfseries ONERA M6 (IPW3): Performance}\par
+\vspace{0.15cm}
+{\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Grid & Elements & Eul. [s] & Lag. [s] & ETR [\%] \\
+\midrule
+L4 & 135k & 83.05 & 15.40 & \textbf{81.5} \\
+L1 & 69.2M & 1501.81 & 1182.13 & \textbf{21.3} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{0.05cm}
+{\tiny\color{gray} L4: Xeon w7-2595X (26 cores) $\bullet$ L1: 8 nodes $\times$ 2 AMD EPYC 9655\par}
+\vspace{0.30cm}
+\raggedright\small
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item Difference $<2\%$ on all grids, \textbf{\color{champsBlue}0.8\%} on L1.
+  \item Lagrangian more sensitive to volume-mesh resolution.
+  \item Lagrangian advantage shrinks at scale (memory, cache misses).
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vfill
+\begin{center}
+\tikz\node[fill=champsBlue!7, rounded corners=4pt, inner sep=4pt, text width=0.97\textwidth, align=center, font=\small]{%
+\textbf{\color{champsBlue}Lagrangian:} flexible for complex SLD physics (splashing, re-impingement)
+$\bullet$ \textbf{\color{champsBlue}Eulerian:} attractive for large-scale, memory-limited simulations.};
+\end{center}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}[t]{Discussion: Algebraic vs.\ Level-Set Ice Accretion}
+\vspace{-0.05cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\centering
+{\color{champsBlue}\bfseries Algebraic vs.\ Level-Set ($N_\text{layers}=5$)}\par
+\vspace{0.10cm}
+\includegraphics[trim={1cm 5cm .5cm 5cm},clip,width=\linewidth,height=0.55\textheight,keepaspectratio]{FIGURES/DISCUSSIONS/ALGEBRAIC_VS_LEVEL_SET.png}\par
+\vspace{0.05cm}
+{\scriptsize\color{gray} Same icing conditions and number of layers.\par}
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+{\color{champsBlue}\bfseries Level-Set Parametric Studies}\par
+\vspace{0.10cm}
+\includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{FIGURES/DISCUSSIONS/3D_ICE_SHAPES.eps}\par
+\vspace{0.05cm}
+{\scriptsize\color{gray} 3D ice shapes for different numerical and physical configurations.\par}
+\end{column}
+\end{columns}
+
+\vfill
+\begin{center}
+\tikz\node[fill=champsBlue!7, rounded corners=4pt, inner sep=4pt, text width=0.97\textwidth, align=center, font=\small]{%
+\textbf{\color{champsBlue}Robust geometry evolution} enables systematic 3D multilayer studies,
+at the cost of a more elaborate procedure (auxiliary mesh, signed distance, advection).};
+\end{center}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}[t]{Discussion: Body-Fitted vs.\ Immersed-Boundary Approaches}
+\vspace{-0.05cm}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.50\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{FIGURES/DISCUSSIONS/NACA0012_AMR.png}\par
+\vspace{0.05cm}
+{\scriptsize\color{gray} Prescribed refined region around the NACA0012 and the anticipated ice-accretion region.\par}
+\end{column}
+\begin{column}{0.46\textwidth}
+\small
+\begin{itemize}\setlength{\itemsep}{6pt}
+  \item IBM embeds the evolving geometry in a \textbf{\color{champsBlue}non-conforming background mesh}: no repeated body-fitted RANS meshing.
+  \item Trade-off: \textbf{\color{champsBlue}fine cells required near the interface} for geometry representation and near-wall reconstruction.
+  \item The refined region must \textbf{\color{champsBlue}anticipate ice growth} away from the clean geometry.
+\end{itemize}
+\end{column}
+\end{columns}
 \end{frame}

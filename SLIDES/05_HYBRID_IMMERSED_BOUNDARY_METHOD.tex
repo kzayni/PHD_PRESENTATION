@@ -3,12 +3,45 @@
 \input{SLIDES/TRANSITIONS/05_HYBRID_IMMERSED_BOUNDARY_METHOD}
 
 % 3. LAGRANGIAN IMMERSED-SURFACE IMPACT DETECTION
-\begin{frame}{Lagrangian Droplets: Immersed-Surface Impacts}
+% STATE OF THE ART: DROPLET IMPINGEMENT ON IMMERSED BOUNDARIES
+\begin{frame}[t]{State of the Art: Droplet Impingement in IBM}
+\vspace{0.10cm}
+{\small\textbf{\color{champsBlue}IPW1 \& IPW2:} IBM rarely adopted, only \textbf{\color{champsBlue}1 in $\sim$20 participants} (2022, 2024).\par}
+\vspace{0.25cm}
+\LDIhead{Eulerian Droplets in IBM Frameworks}
+\vspace{0.10cm}
+
+{\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.65\textwidth}@{}}
+  \textbf{Capizzano et al.} (2014, 2023) &
+  3D discrete-forcing IBM for both RANS and Eulerian droplet equations. \\
+  \textbf{Lavoie et al.} (2021, 2022) &
+  2D penalization for inviscid flow and Eulerian droplet equations. \\
+  \textbf{Elices Paz et al.} (2025) &
+  3D multilayer extension with penalized Eulerian droplets. \\
+  \textbf{Al-Kebsi et al.} (2020) &
+  Ghost-cell approach for Eulerian droplet impingement. \\
+\end{tabular}
+}
+
+\vfill
+\begin{center}
+\begin{tikzpicture}
+\node[fill=champsBlue!7, rounded corners=4pt, inner sep=4pt, text width=0.97\textwidth, align=center]{%
+{\color{champsBlue}\bfseries Present Work}\\[0.08cm]
+{\small
+Extend \textbf{\color{champsBlue}Lagrangian droplet tracking} to \textbf{\color{champsBlue}IBM} using an existing IBM RANS unstructured solver.
+}};
+\end{tikzpicture}
+\end{center}
+\SlideRef{laurendeau2022summary,laurendeau2024summary,capizzano2014eulerian,capizzanoIcing,lavoieDroplets,lavoie2021immersed,pabloIcing,pabloThesis,alkebsiPhd}
+\end{frame}
+
+\begin{frame}{Lagrangian Tracking for Immersed Boundaries}
 \vspace{0.06cm}
 \begin{columns}[c,onlytextwidth]
 \begin{column}{0.42\textwidth}
-{\color{champsBlue}\bfseries Preserve Face-to-Face Tracking}\par
-\vspace{0.10cm}
 \begin{itemize}\setlength{\itemsep}{4pt}
   \item Advance trajectories through the \textbf{\color{champsBlue}background volume mesh}.
   \item Pre-tag cells cut by the immersed surface.
@@ -22,9 +55,6 @@
 \includegraphics[width=\linewidth,height=3.65cm,keepaspectratio]{FIGURES/IBM/surfaceIntersection}\par
 \vspace{0.06cm}
 {\scriptsize\color{gray}Intersection of the droplet trajectory with the immersed surface.}\par
-\vspace{0.12cm}
-\tikz\node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt, text width=0.95\linewidth, inner sep=3pt, align=center, font=\footnotesize]{%
-\textit{\textbf{\color{champsBlue}Eulerian penalization} (i.e., adding source terms to the equations to account for the immersed boundary) was also tested; \textbf{\color{champsBlue}Lagrangian tracking was retained} for its efficiency (\textcolor{green!50!black}{\textbf{speed-up $\approx$\,4.6$\times$}} with $\sim$5k seeding droplets per diameter) and absence of Eulerian numerical diffusion near the impingement limits.}};
 \end{column}
 \end{columns}
 \SlideRef{pabloThesis}
@@ -89,21 +119,23 @@ $\bm{M_\infty=0.232}$
 \begin{columns}[b,onlytextwidth]
 \begin{column}{0.49\textwidth}
 \centering
-\matchedMesh{FIGURES/IBM/meshLE_IBM_AR.png}{width=\linewidth,height=5.2cm,keepaspectratio}{FIGURES/IBM/CASE_SLD_LAGRANGIAN_BETA}
+\matchedMesh{FIGURES/IBM/meshLE_IBM_AR.png}{width=\linewidth,height=4.0cm,keepaspectratio}{FIGURES/IBM/CASE_SLD_LAGRANGIAN_BETA}
 \end{column}
 \hfill
 \begin{column}{0.49\textwidth}
 \centering
-\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{FIGURES/IBM/CASE_SLD_LAGRANGIAN_BETA}
+\includegraphics[width=\linewidth,height=4.0cm,keepaspectratio]{FIGURES/IBM/CASE_SLD_LAGRANGIAN_BETA}
 \end{column}
 \end{columns}
+\vspace{-0.15cm}
 \vspace{-0.15cm}
 \begin{center}
 \begin{tikzpicture}
 \node[fill=champsBlue!5, draw=champsBlue!18, rounded corners=4pt,
-      text width=0.92\textwidth, inner sep=3pt, align=center, font=\small] {%
+      text width=0.99\textwidth, inner sep=3pt, align=center, font=\small] {%
 \textbf{\color{champsBlue}BF and IBM agree closely};
-SLD splashing corrections improve experimental agreement.};
+SLD splashing corrections improve experimental agreement.\\[2pt]
+\textbf{\color{champsBlue}vs.\ Eulerian penalization:} \textcolor{green!50!black}{\textbf{speed-up $\approx$\,4.6$\times$}} and no numerical diffusion at impingement limits.};
 \end{tikzpicture}
 \end{center}
 \begin{tikzpicture}[remember picture,overlay]
